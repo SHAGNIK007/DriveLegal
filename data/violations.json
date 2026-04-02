@@ -1,0 +1,273 @@
+[
+  {
+    "id": "no_dl",
+    "name": "Driving without licence",
+    "hindi": "बिना लाइसेंस के गाड़ी चलाना",
+    "section": "Sec 181",
+    "category": "documents",
+    "fine1st": 5000,
+    "fineRepeat": 10000,
+    "canRepeat": true
+  },
+  {
+    "id": "dl_disqualified",
+    "name": "Driving under disqualification",
+    "hindi": "अयोग्यता में गाड़ी चलाना",
+    "section": "Sec 182",
+    "category": "documents",
+    "fine1st": 10000,
+    "fineRepeat": 10000,
+    "canRepeat": false
+  },
+  {
+    "id": "no_rc",
+    "name": "Driving without registration certificate",
+    "hindi": "RC के बिना वाहन चलाना",
+    "section": "Sec 192",
+    "category": "documents",
+    "fine1st": 2000,
+    "fineRepeat": 4000,
+    "canRepeat": true
+  },
+  {
+    "id": "no_permit",
+    "name": "Driving without valid permit",
+    "hindi": "परमिट के बिना वाहन चलाना",
+    "section": "Sec 192A",
+    "category": "documents",
+    "fine1st": 10000,
+    "fineRepeat": 10000,
+    "canRepeat": false
+  },
+  {
+    "id": "no_insurance",
+    "name": "Driving without insurance",
+    "hindi": "बीमा के बिना वाहन चलाना",
+    "section": "Sec 196",
+    "category": "documents",
+    "fine1st": 2000,
+    "fineRepeat": 4000,
+    "canRepeat": true
+  },
+  {
+    "id": "no_fc",
+    "name": "Driving without fitness certificate",
+    "hindi": "फिटनेस प्रमाणपत्र के बिना",
+    "section": "Sec 192(1)",
+    "category": "documents",
+    "fine1st": 2000,
+    "fineRepeat": 4000,
+    "canRepeat": true
+  },
+  {
+    "id": "overloading_pass",
+    "name": "Overloading passengers (per excess passenger)",
+    "hindi": "अतिरिक्त सवारी",
+    "section": "Sec 194A",
+    "category": "documents",
+    "fine1st": 1000,
+    "fineRepeat": 1000,
+    "canRepeat": false
+  },
+  {
+    "id": "no_helmet",
+    "name": "Not wearing helmet / No helmet",
+    "hindi": "हेलमेट न पहनना",
+    "section": "Sec 194D",
+    "category": "safety",
+    "fine1st": 1000,
+    "fineRepeat": 2000,
+    "canRepeat": true,
+    "twoWheelerOnly": true
+  },
+  {
+    "id": "no_seatbelt",
+    "name": "Not wearing seatbelt",
+    "hindi": "सीटबेल्ट न पहनना",
+    "section": "Sec 194B",
+    "category": "safety",
+    "fine1st": 1000,
+    "fineRepeat": 1000,
+    "canRepeat": false
+  },
+  {
+    "id": "mobile_driving",
+    "name": "Using mobile phone while driving",
+    "hindi": "गाड़ी चलाते समय फोन",
+    "section": "Sec 184",
+    "category": "safety",
+    "fine1st": 1000,
+    "fineRepeat": 1000,
+    "canRepeat": false
+  },
+  {
+    "id": "minor_driving",
+    "name": "Allowing minor to drive / minor driving",
+    "hindi": "अवयस्क द्वारा गाड़ी चलाना",
+    "section": "Sec 199A",
+    "category": "safety",
+    "fine1st": 25000,
+    "fineRepeat": 25000,
+    "canRepeat": false
+  },
+  {
+    "id": "overloading_goods",
+    "name": "Overloading goods vehicle",
+    "hindi": "माल वाहन में ओवरलोडिंग",
+    "section": "Sec 194",
+    "category": "safety",
+    "fine1st": 20000,
+    "fineRepeat": 20000,
+    "canRepeat": false
+  },
+  {
+    "id": "no_child_seat",
+    "name": "Child below 4 yrs without safety restraint",
+    "hindi": "बच्चे के लिए सुरक्षा उपकरण नहीं",
+    "section": "Sec 194B(3)",
+    "category": "safety",
+    "fine1st": 1000,
+    "fineRepeat": 1000,
+    "canRepeat": false
+  },
+  {
+    "id": "over_speed",
+    "name": "Overspeeding (general)",
+    "hindi": "तेज़ गति से गाड़ी चलाना",
+    "section": "Sec 183",
+    "category": "speed",
+    "fine1st": 1000,
+    "fineRepeat": 2000,
+    "canRepeat": true
+  },
+  {
+    "id": "over_speed_light",
+    "name": "Overspeeding – Light vehicle",
+    "hindi": "हल्के वाहन में तेज़ रफ्तार",
+    "section": "Sec 183(1)",
+    "category": "speed",
+    "fine1st": 1000,
+    "fineRepeat": 2000,
+    "canRepeat": true
+  },
+  {
+    "id": "over_speed_medium",
+    "name": "Overspeeding – Medium vehicle",
+    "hindi": "मध्यम वाहन में तेज़ रफ्तार",
+    "section": "Sec 183(1)",
+    "category": "speed",
+    "fine1st": 2000,
+    "fineRepeat": 4000,
+    "canRepeat": true
+  },
+  {
+    "id": "racing",
+    "name": "Racing / Dangerous driving",
+    "hindi": "रेसिंग / खतरनाक ड्राइविंग",
+    "section": "Sec 189",
+    "category": "speed",
+    "fine1st": 5000,
+    "fineRepeat": 10000,
+    "canRepeat": true
+  },
+  {
+    "id": "drunk_driving",
+    "name": "Drunk driving (1st offence)",
+    "hindi": "शराब पीकर गाड़ी चलाना (पहला)",
+    "section": "Sec 185",
+    "category": "alcohol",
+    "fine1st": 10000,
+    "fineRepeat": 15000,
+    "canRepeat": true
+  },
+  {
+    "id": "drugs_driving",
+    "name": "Driving under influence of drugs",
+    "hindi": "नशे में गाड़ी चलाना",
+    "section": "Sec 185",
+    "category": "alcohol",
+    "fine1st": 10000,
+    "fineRepeat": 15000,
+    "canRepeat": true
+  },
+  {
+    "id": "signal_jump",
+    "name": "Jumping red light / Signal violation",
+    "hindi": "लाल बत्ती पार करना",
+    "section": "Sec 177",
+    "category": "misc",
+    "fine1st": 500,
+    "fineRepeat": 1500,
+    "canRepeat": true
+  },
+  {
+    "id": "wrong_side",
+    "name": "Driving on wrong side",
+    "hindi": "गलत दिशा में गाड़ी",
+    "section": "Sec 184",
+    "category": "misc",
+    "fine1st": 1000,
+    "fineRepeat": 2000,
+    "canRepeat": true
+  },
+  {
+    "id": "wrong_lane",
+    "name": "Wrong lane driving",
+    "hindi": "गलत लेन में वाहन",
+    "section": "Sec 184",
+    "category": "misc",
+    "fine1st": 500,
+    "fineRepeat": 1500,
+    "canRepeat": true
+  },
+  {
+    "id": "horn_misuse",
+    "name": "Misuse of horn / noise pollution",
+    "hindi": "हॉर्न का दुरुपयोग",
+    "section": "Sec 190(2)",
+    "category": "misc",
+    "fine1st": 1000,
+    "fineRepeat": 2000,
+    "canRepeat": true
+  },
+  {
+    "id": "no_pollution",
+    "name": "No valid PUC certificate",
+    "hindi": "PUC सर्टिफिकेट नहीं",
+    "section": "Sec 190(2)",
+    "category": "misc",
+    "fine1st": 1000,
+    "fineRepeat": 2000,
+    "canRepeat": true
+  },
+  {
+    "id": "illegal_parking",
+    "name": "Illegal parking",
+    "hindi": "अवैध पार्किंग",
+    "section": "Sec 177",
+    "category": "misc",
+    "fine1st": 500,
+    "fineRepeat": 1500,
+    "canRepeat": true
+  },
+  {
+    "id": "tinted_glass",
+    "name": "Tinted glass / VIP sirens misuse",
+    "hindi": "काले शीशे / सायरन का दुरुपयोग",
+    "section": "Sec 182B",
+    "category": "misc",
+    "fine1st": 1000,
+    "fineRepeat": 2000,
+    "canRepeat": true
+  },
+  {
+    "id": "not_giving_way",
+    "name": "Not giving way to emergency vehicles",
+    "hindi": "एम्बुलेंस को रास्ता न देना",
+    "section": "Sec 194E",
+    "category": "misc",
+    "fine1st": 10000,
+    "fineRepeat": 10000,
+    "canRepeat": false
+  }
+]

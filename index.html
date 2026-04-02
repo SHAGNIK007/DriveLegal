@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveLegal – AI Traffic Law Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f5f6fa;
+            --sidebar-bg: #ffffff;
+            --sidebar-width: 220px;
+            --accent: #1a1a2e;
+            --accent2: #e8a020;
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --text: #1a1a2e;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --chat-bg: #ffffff;
+            --user-bubble: #1e3a5f;
+            --ai-bubble: #f3f4f6;
+            --radius: 12px;
+            --send-btn: #1e3a5f;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 0 16px 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .nav-item {
+            padding: 9px 16px;
+            font-size: 13px;
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 8px;
+            margin: 1px 8px;
+            transition: background .15s;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: var(--bg);
+        }
+
+        .nav-item.active {
+            background: #eef2ff;
+            color: var(--blue);
+        }
+
+        .nav-item .hindi {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        .sidebar-section {
+            margin-top: 16px;
+            padding: 0 16px 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 6px;
+        }
+
+        .mv-badge {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--blue);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mv-badge span {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--muted);
+            display: block;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 6px;
+            padding: 12px 16px;
+            margin-top: 4px;
+        }
+
+        .lang-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: all .15s;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .lang-btn:not(.active) {
+            background: var(--bg);
+            color: var(--muted);
+            border-color: var(--border);
+        }
+
+        .profile-link {
+            margin-top: auto;
+            padding: 12px 16px 0;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .profile-link:hover {
+            color: var(--text);
+        }
+
+        /* ── MAIN ── */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Top bar */
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 16px;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--accent2);
+            font-weight: 600;
+        }
+
+        .search-bar {
+            flex: 1;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-family: inherit;
+            color: var(--muted);
+            outline: none;
+        }
+
+        .search-bar:focus {
+            border-color: var(--blue);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .state-select {
+            padding: 7px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: inherit;
+            font-weight: 500;
+            background: #fff;
+            cursor: pointer;
+            outline: none;
+            color: var(--text);
+        }
+
+        .state-select:focus {
+            border-color: var(--blue);
+        }
+
+        .auth-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-login {
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .btn-signup {
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-signup:hover {
+            background: var(--blue-dark);
+        }
+
+        /* ── CHAT AREA ── */
+        .chat-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--chat-bg);
+            position: relative;
+        }
+
+        /* Welcome screen */
+        .welcome-screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            gap: 20px;
+        }
+
+        .welcome-icon {
+            width: 64px;
+            height: 64px;
+            background: #eef2ff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .welcome-screen h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .welcome-screen p {
+            font-size: 14px;
+            color: var(--muted);
+            text-align: center;
+            max-width: 380px;
+            line-height: 1.6;
+        }
+
+        .quick-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .quick-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-width: 520px;
+        }
+
+        .quick-chip {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            color: var(--text);
+            transition: all .15s;
+        }
+
+        .quick-chip:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            background: #eef2ff;
+        }
+
+        /* Messages */
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .msg-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .msg-meta {
+            font-size: 11px;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .msg-meta .state-tag {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* User bubble */
+        .user-bubble {
+            align-self: flex-end;
+            background: var(--user-bubble);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 16px 16px 4px 16px;
+            font-size: 14px;
+            max-width: 520px;
+            line-height: 1.5;
+        }
+
+        /* AI bubble */
+        .ai-bubble {
+            background: var(--ai-bubble);
+            padding: 14px 16px;
+            border-radius: 4px 16px 16px 16px;
+            font-size: 14px;
+            max-width: 620px;
+            line-height: 1.65;
+            color: var(--text);
+        }
+
+        .ai-bubble.loading {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* Tags under AI response */
+        .response-tags {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .section-tag {
+            background: var(--accent2);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .lang-tag {
+            background: #f3f4f6;
+            color: var(--muted);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        .response-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            transition: all .15s;
+        }
+
+        .action-btn:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        /* Input bar */
+        .input-area {
+            border-top: 1px solid var(--border);
+            padding: 14px 60px;
+            background: #fff;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 14px;
+            transition: border-color .15s;
+        }
+
+        .input-row:focus-within {
+            border-color: var(--blue);
+        }
+
+        #userInput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            resize: none;
+            max-height: 120px;
+            line-height: 1.5;
+        }
+
+        #userInput::placeholder {
+            color: var(--muted);
+        }
+
+        .send-btn {
+            background: var(--send-btn);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            transition: background .15s;
+        }
+
+        .send-btn:hover {
+            background: #2d3d5a;
+        }
+
+        .send-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .disclaimer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        /* Scrollbar */
+        .messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .messages::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        /* AI typing dots */
+        .typing-dots {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            background: var(--muted);
+            border-radius: 50%;
+            animation: blink 1.2s infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        @keyframes blink {
+
+            0%,
+            80%,
+            100% {
+                opacity: .2
+            }
+
+            40% {
+                opacity: 1
+            }
+        }
+
+        /* Context bar */
+        .context-bar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .context-bar label {
+            font-weight: 600;
+        }
+
+        .context-select {
+            padding: 5px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-size: 12px;
+            font-family: inherit;
+            background: var(--bg);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .online-badge {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #16a34a;
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+            background: #16a34a;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .4
+            }
+        }
+
+        /* Session toggle */
+        .session-btn {
+            padding: 5px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        /* ── CHALLAN CALCULATOR ── */
+        .challan-view {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            overflow-y: auto;
+            background: var(--bg);
+            padding: 28px 40px;
+            gap: 24px;
+        }
+
+        .challan-view.active {
+            display: flex;
+        }
+
+        .challan-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .challan-header-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .challan-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .challan-header p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .challan-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .challan-card {
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .challan-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .challan-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .challan-field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .challan-select,
+        .challan-input {
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--bg);
+            color: var(--text);
+            outline: none;
+            transition: border-color .15s;
+            width: 100%;
+        }
+
+        .challan-select:focus,
+        .challan-input:focus {
+            border-color: var(--blue);
+        }
+
+        .violation-checkboxes {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .violation-checkboxes::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .violation-checkboxes::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .viol-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all .15s;
+            background: var(--bg);
+        }
+
+        .viol-item:hover {
+            border-color: var(--blue);
+            background: #eef2ff;
+        }
+
+        .viol-item.selected {
+            border-color: var(--blue);
+            background: #eef2ff;
+        }
+
+        .viol-item input[type=checkbox] {
+            accent-color: var(--blue);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .viol-label {
+            flex: 1;
+        }
+
+        .viol-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .viol-section {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        .viol-fine {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--blue);
+            white-space: nowrap;
+        }
+
+        .calc-btn {
+            padding: 11px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: background .15s;
+        }
+
+        .calc-btn:hover {
+            background: #2d3d5a;
+        }
+
+        .result-panel {
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: none;
+        }
+
+        .result-panel.visible {
+            display: block;
+        }
+
+        .result-header {
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .result-header h3 {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .02em;
+        }
+
+        .result-badge {
+            background: var(--accent2);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .result-body {
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-row .viol-tag {
+            max-width: 65%;
+        }
+
+        .result-row .viol-amt {
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .result-row.repeat .viol-amt {
+            color: #dc2626;
+        }
+
+        .result-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: #f0f4ff;
+            border-top: 2px solid var(--blue);
+            font-weight: 700;
+        }
+
+        .result-total .total-label {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .result-total .total-amt {
+            font-size: 20px;
+            color: var(--blue);
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 8px;
+            padding: 14px 20px;
+        }
+
+        .result-actions .action-btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        .challan-info-bar {
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            border-radius: 9px;
+            padding: 10px 16px;
+            font-size: 12px;
+            color: #92400e;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        .repeat-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            transition: all .15s;
+            user-select: none;
+        }
+
+        .repeat-toggle:hover {
+            border-color: #dc2626;
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .repeat-toggle input {
+            accent-color: #dc2626;
+            width: 15px;
+            height: 15px;
+        }
+
+        .search-violations {
+            padding: 8px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            background: #fff;
+            outline: none;
+            width: 100%;
+            transition: border-color .15s;
+        }
+
+        .search-violations:focus {
+            border-color: var(--blue);
+        }
+
+        .selected-count {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .viol-list-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .challan-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── STATE LAW LOOKUP ── */
+        .statelaw-view {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            overflow-y: auto;
+            background: var(--bg);
+            padding: 28px 40px;
+            gap: 22px;
+        }
+        .statelaw-view.active { display: flex; }
+
+        .sl-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .sl-header-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .sl-header h2 { font-size: 20px; font-weight: 700; color: var(--text); }
+        .sl-header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+        /* State picker grid */
+        .sl-state-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 8px;
+        }
+        .sl-state-btn {
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #fff;
+            color: var(--text);
+            cursor: pointer;
+            text-align: center;
+            transition: all .15s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        .sl-state-btn .sl-state-flag { font-size: 18px; }
+        .sl-state-btn:hover {
+            border-color: var(--blue);
+            background: #eef2ff;
+            color: var(--blue);
+        }
+        .sl-state-btn.active {
+            border-color: var(--blue);
+            background: var(--blue);
+            color: #fff;
+        }
+        .sl-state-btn.active .sl-state-sub { color: rgba(255,255,255,.7); }
+        .sl-state-sub { font-size: 10px; font-weight: 400; color: var(--muted); }
+
+        /* Toolbar */
+        .sl-toolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .sl-search {
+            flex: 1;
+            min-width: 200px;
+            padding: 9px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            background: #fff;
+            outline: none;
+            transition: border-color .15s;
+        }
+        .sl-search:focus { border-color: var(--blue); }
+        .sl-cat-filter {
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            background: #fff;
+            outline: none;
+            cursor: pointer;
+        }
+        .sl-cat-filter:focus { border-color: var(--blue); }
+        .sl-results-count {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Law cards */
+        .sl-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sl-card {
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: box-shadow .15s;
+        }
+        .sl-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+        .sl-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .sl-card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .sl-card-main { flex: 1; }
+        .sl-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .sl-card-meta {
+            display: flex;
+            gap: 8px;
+            margin-top: 3px;
+            flex-wrap: wrap;
+        }
+        .sl-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+        .sl-pill-section { background: #eef2ff; color: var(--blue); }
+        .sl-pill-cat { background: #f3f4f6; color: var(--muted); border: 1px solid var(--border); }
+        .sl-pill-state { background: #fef3c7; color: #92400e; }
+        .sl-fine {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--blue);
+            white-space: nowrap;
+        }
+        .sl-chevron {
+            font-size: 12px;
+            color: var(--muted);
+            transition: transform .2s;
+            margin-left: 4px;
+        }
+        .sl-card.open .sl-chevron { transform: rotate(180deg); }
+        .sl-card-body {
+            display: none;
+            padding: 0 16px 16px;
+            border-top: 1px solid var(--border);
+        }
+        .sl-card.open .sl-card-body { display: block; }
+        .sl-card-body p {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.65;
+            margin-top: 12px;
+        }
+        .sl-card-body .sl-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .sl-detail-item {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .sl-detail-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .sl-detail-val {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 3px;
+        }
+        .sl-card-footer {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .sl-empty {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .sl-empty span { font-size: 32px; display: block; margin-bottom: 10px; }
+        .sl-notice {
+            background: #eff6ff;
+            border: 1.5px solid #bfdbfe;
+            border-radius: 9px;
+            padding: 10px 16px;
+            font-size: 12px;
+            color: #1e40af;
+            display: flex;
+            gap: 8px;
+            line-height: 1.5;
+        }
+        @media (max-width: 900px) {
+            .sl-card-body .sl-detail-grid { grid-template-columns: 1fr; }
+            .statelaw-view { padding: 20px 16px; }
+        }
+
+        /* ── SHARED PAGE SHELL ── */
+        .page-view {
+            display: none; flex: 1; flex-direction: column;
+            overflow-y: auto; background: var(--bg);
+            padding: 28px 40px; gap: 22px;
+        }
+        .page-view.active { display: flex; }
+        .page-header { display: flex; align-items: center; gap: 14px; }
+        .page-header-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; flex-shrink: 0;
+        }
+        .page-header h2 { font-size: 20px; font-weight: 700; color: var(--text); }
+        .page-header p  { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+        /* ── VIOLATION DIRECTORY ── */
+        .vd-filters {
+            display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+        }
+        .vd-search {
+            flex: 1; min-width: 200px; padding: 9px 14px;
+            border: 1.5px solid var(--border); border-radius: 8px;
+            font-size: 13px; font-family: inherit; background: #fff;
+            outline: none; transition: border-color .15s;
+        }
+        .vd-search:focus { border-color: var(--blue); }
+        .vd-cat { padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; font-family: inherit; background: #fff; outline: none; cursor: pointer; }
+        .vd-cat-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+        .vd-chip {
+            padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--border);
+            font-size: 11px; font-weight: 700; cursor: pointer; background: #fff;
+            color: var(--muted); transition: all .15s;
+        }
+        .vd-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+        .vd-table-wrap { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+        .vd-table { width: 100%; border-collapse: collapse; }
+        .vd-table thead th {
+            background: var(--bg); padding: 11px 14px;
+            font-size: 11px; font-weight: 700; color: var(--muted);
+            text-transform: uppercase; letter-spacing: .05em;
+            border-bottom: 1.5px solid var(--border); text-align: left;
+        }
+        .vd-table tbody tr { border-bottom: 1px solid var(--border); transition: background .12s; cursor: pointer; }
+        .vd-table tbody tr:last-child { border-bottom: none; }
+        .vd-table tbody tr:hover { background: #f8fafc; }
+        .vd-table td { padding: 11px 14px; font-size: 13px; color: var(--text); vertical-align: middle; }
+        .vd-cat-pill {
+            display: inline-block; padding: 2px 9px; border-radius: 5px;
+            font-size: 10px; font-weight: 700; text-transform: capitalize;
+        }
+        .vd-fine { font-weight: 700; color: var(--blue); }
+        .vd-section { font-size: 11px; color: var(--muted); font-weight: 600; }
+        .vd-count { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+        .vd-detail-row td { background: #f8fafc; padding: 12px 16px; }
+        .vd-detail-box { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .vd-detail-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+        .vd-detail-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+        .vd-detail-val { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 3px; }
+        .vd-ask-btn { margin-top: 10px; }
+        @media (max-width: 900px) { .page-view { padding: 20px 16px; } .vd-detail-box { grid-template-columns: 1fr 1fr; } }
+
+        /* ── DASHBOARD ── */
+        .dash-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+        }
+        .dash-stat {
+            background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+            padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;
+        }
+        .dash-stat-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+        .dash-stat-val { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; }
+        .dash-stat-sub { font-size: 11px; color: var(--muted); }
+        .dash-stat.accent { border-color: var(--blue); background: linear-gradient(135deg,#eef2ff,#fff); }
+        .dash-stat.accent .dash-stat-val { color: var(--blue); }
+        .dash-section-title {
+            font-size: 13px; font-weight: 700; color: var(--text);
+            border-bottom: 1.5px solid var(--border); padding-bottom: 8px;
+        }
+        .dash-recent {
+            background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .dash-recent-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 11px 16px; border-bottom: 1px solid var(--border);
+            font-size: 13px; transition: background .12s; cursor: pointer;
+        }
+        .dash-recent-item:last-child { border-bottom: none; }
+        .dash-recent-item:hover { background: #f8fafc; }
+        .dash-recent-icon {
+            width: 32px; height: 32px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0;
+        }
+        .dash-recent-title { font-weight: 600; color: var(--text); flex: 1; }
+        .dash-recent-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
+        .dash-recent-type {
+            font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 5px;
+            background: #eef2ff; color: var(--blue);
+        }
+        .dash-empty { text-align: center; padding: 32px; color: var(--muted); font-size: 13px; }
+        .dash-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .dash-quick-btn {
+            display: flex; align-items: center; gap: 10px;
+            background: #fff; border: 1.5px solid var(--border); border-radius: 10px;
+            padding: 14px 16px; cursor: pointer; transition: all .15s; font-family: inherit;
+        }
+        .dash-quick-btn:hover { border-color: var(--blue); background: #f0f4ff; }
+        .dash-quick-btn .dq-icon { font-size: 20px; }
+        .dash-quick-btn .dq-text { text-align: left; }
+        .dash-quick-btn .dq-title { font-size: 13px; font-weight: 700; color: var(--text); }
+        .dash-quick-btn .dq-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+        @media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr 1fr; } .dash-quick { grid-template-columns: 1fr; } }
+
+        /* ── OFFLINE SAVES ── */
+        .saves-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .saves-search {
+            flex: 1; min-width: 180px; padding: 9px 14px;
+            border: 1.5px solid var(--border); border-radius: 8px;
+            font-size: 13px; font-family: inherit; background: #fff; outline: none;
+            transition: border-color .15s;
+        }
+        .saves-search:focus { border-color: var(--blue); }
+        .saves-filter { padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; font-family: inherit; background: #fff; outline: none; cursor: pointer; }
+        .saves-clear-btn {
+            padding: 9px 16px; border-radius: 8px; border: 1.5px solid #fecaca;
+            background: #fff5f5; color: #dc2626; font-size: 12px; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: background .15s;
+            white-space: nowrap;
+        }
+        .saves-clear-btn:hover { background: #fecaca; }
+        .saves-count { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+        .saves-grid { display: flex; flex-direction: column; gap: 10px; }
+        .save-card {
+            background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+            padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px;
+            transition: box-shadow .15s;
+        }
+        .save-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+        .save-card-icon {
+            width: 38px; height: 38px; border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 17px; flex-shrink: 0;
+        }
+        .save-card-body { flex: 1; }
+        .save-card-title { font-size: 14px; font-weight: 700; color: var(--text); }
+        .save-card-meta { font-size: 11px; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .save-card-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .save-type-pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: #eef2ff; color: var(--blue); }
+        .save-rm-btn {
+            border: 1px solid #fecaca; background: #fff5f5; color: #dc2626;
+            border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+        }
+        .saves-empty { text-align: center; padding: 56px 20px; color: var(--muted); font-size: 14px; }
+        .saves-empty span { font-size: 36px; display: block; margin-bottom: 10px; }
+        .save-btn {
+            padding: 4px 10px; border-radius: 6px; border: 1.5px solid var(--border);
+            background: #fff; font-size: 11px; font-weight: 700; color: var(--muted);
+            cursor: pointer; font-family: inherit; transition: all .15s;
+        }
+        .save-btn:hover, .save-btn.saved { background: #eef2ff; color: var(--blue); border-color: var(--blue); }
+    </style>
+    <!-- External data sources: paste your JSON into data/*.js to override built-in data -->
+    <script src="data/states.js"></script>
+    <script src="data/laws.js"></script>
+    <script src="data/violations.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Navigation / नेविगेशन</h2>
+        </div>
+
+        <div class="nav-item active" onclick="showView('chat')">
+            AI Chatbot<span class="hindi">एआई चैटबॉट</span>
+        </div>
+        <div class="nav-item" onclick="showView('challan')">
+            Challan Calculator<span class="hindi">चालान कैलकुलेटर</span>
+        </div>
+        <div class="nav-item" onclick="showView('statelaws')">
+            State Law Lookup<span class="hindi">राज्य कानून खोज</span>
+        </div>
+        <div class="nav-item" onclick="showView('violdir')">
+            Violation Directory<span class="hindi">उल्लंघन निर्देशिका</span>
+        </div>
+        <div class="nav-item" onclick="showView('dashboard')">
+            My Dashboard<span class="hindi">मेरा डैशबोर्ड</span>
+        </div>
+        <div class="nav-item" onclick="showView('saves')">
+            Offline Saves<span class="hindi">ऑफ़लाइन सेव</span>
+        </div>
+
+        <div class="sidebar-section" style="margin-top:12px;">
+            <div class="sidebar-section-title">Reference</div>
+            <div class="mv-badge">
+                ⭐ MV Act 2019
+                <span>Central &amp; State Laws</span>
+            </div>
+        </div>
+
+        <div>
+            <div
+                style="padding:12px 16px 4px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;">
+                Language / भाषा</div>
+            <div class="lang-toggle">
+                <button class="lang-btn active" id="langEn" onclick="setLang('en')">English</button>
+                <button class="lang-btn" id="langHi" onclick="setLang('hi')">हिंदी</button>
+            </div>
+        </div>
+
+        <div class="profile-link" style="margin-top:auto;" onclick="alert('Profile & Settings')">
+            Profile &amp; Settings
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-icon">⚖️</div>
+                <div>
+                    <div class="brand-name">DriveLegal</div>
+                    <div class="brand-sub">India</div>
+                </div>
+            </div>
+            <input class="search-bar" placeholder="Search laws, violations, MV Sections..." id="searchBar" />
+            <div class="topbar-actions">
+                <select class="state-select" id="topStateSelect" onchange="syncState()">
+                    <option value="">Select State</option>
+                    <optgroup label="States">
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Chhattisgarh">Chhattisgarh</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Jharkhand">Jharkhand</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Manipur">Manipur</option>
+                    <option value="Meghalaya">Meghalaya</option>
+                    <option value="Mizoram">Mizoram</option>
+                    <option value="Nagaland">Nagaland</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Sikkim">Sikkim</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Tripura">Tripura</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Uttarakhand">Uttarakhand</option>
+                    <option value="West Bengal">West Bengal</option>
+                    </optgroup>
+                    <optgroup label="Union Territories">
+                    <option value="Andaman &amp; Nicobar Islands">Andaman &amp; Nicobar Islands</option>
+                    <option value="Chandigarh">Chandigarh</option>
+                    <option value="Dadra &amp; Nagar Haveli">Dadra &amp; Nagar Haveli</option>
+                    <option value="Delhi">Delhi (NCT)</option>
+                    <option value="Jammu &amp; Kashmir">Jammu &amp; Kashmir</option>
+                    <option value="Ladakh">Ladakh</option>
+                    <option value="Lakshadweep">Lakshadweep</option>
+                    <option value="Puducherry">Puducherry</option>
+                    </optgroup>
+                </select>
+                <div class="auth-btns">
+                    <button class="btn-login">Log In</button>
+                    <button class="btn-signup">Sign Up</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Context bar -->
+        <div class="context-bar">
+            <label>State Context / राज्य:</label>
+            <select class="context-select" id="stateSelect" onchange="syncStateFromContext()">
+                <option value="">Select State</option>
+                <optgroup label="States">
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+                </optgroup>
+                <optgroup label="Union Territories">
+                <option value="Andaman &amp; Nicobar Islands">Andaman &amp; Nicobar Islands</option>
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Dadra &amp; Nagar Haveli">Dadra &amp; Nagar Haveli</option>
+                <option value="Delhi">Delhi (NCT)</option>
+                <option value="Jammu &amp; Kashmir">Jammu &amp; Kashmir</option>
+                <option value="Ladakh">Ladakh</option>
+                <option value="Lakshadweep">Lakshadweep</option>
+                <option value="Puducherry">Puducherry</option>
+                </optgroup>
+            </select>
+            <label>Language / भाषा:</label>
+            <select class="context-select" id="langSelect">
+                <option value="English">English</option>
+                <option value="Hindi">हिंदी</option>
+            </select>
+            <button class="session-btn" onclick="clearChat()">New Session</button>
+            <div class="online-badge">
+                <div class="online-dot"></div> AI Online
+            </div>
+        </div>
+
+        <!-- Chat wrap -->
+        <div class="chat-wrap">
+            <!-- Welcome screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon">⚖️</div>
+                <h1>DriveLegal AI Assistant</h1>
+                <p>Ask anything about Indian traffic laws, fines, and the Motor Vehicles Act 2019. Select your state for
+                    location-specific answers.</p>
+                <div class="quick-label">Quick Questions / त्वरित प्रश्न</div>
+                <div class="quick-chips">
+                    <div class="quick-chip"
+                        onclick="quickAsk('What is the fine for not wearing a helmet in Maharashtra?')">Helmet fine in
+                        Maharashtra?</div>
+                    <div class="quick-chip" onclick="quickAsk('What is the drunk driving penalty under MVA?')">Drunk
+                        driving penalty under MVA?</div>
+                    <div class="quick-chip" onclick="quickAsk('What are the speed limits in Delhi?')">Speed limits in
+                        Delhi?</div>
+                    <div class="quick-chip" onclick="quickAsk('What is the penalty for no insurance?')">Penalty for no
+                        insurance?</div>
+                    <div class="quick-chip" onclick="quickAsk('What is the seatbelt fine in Karnataka?')">Seatbelt fine
+                        in Karnataka?</div>
+                    <div class="quick-chip" onclick="quickAsk('What is the fine for driving without license?')">Driving
+                        without license fine?</div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="messages" id="messages" style="display:none;"></div>
+
+            <!-- Input area -->
+            <div class="input-area">
+                <div class="input-row">
+                    <textarea id="userInput" rows="1"
+                        placeholder="Ask about traffic laws, fines, violations... e.g. 'What is the fine for jumping a red light in Tamil Nadu?'"
+                        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        Send ➤
+                    </button>
+                </div>
+                <div class="disclaimer">
+                    🛡️ Responses reference the Motor Vehicles Act 2019 and state amendments. For legal proceedings,
+                    consult an advocate.
+                </div>
+            </div>
+        </div>
+
+        <!-- ── CHALLAN CALCULATOR VIEW ── -->
+        <div class="challan-view" id="challanView">
+
+            <div class="challan-header">
+                <div class="challan-header-icon">🧾</div>
+                <div>
+                    <h2>Challan Calculator &nbsp;<span style="font-size:13px;font-weight:500;color:var(--muted);">चालान कैलकुलेटर</span></h2>
+                    <p>Select violations to estimate your Motor Vehicles Act 2019 challan amount</p>
+                </div>
+            </div>
+
+            <div class="challan-info-bar">
+                ⚠️ <span>Fine amounts are based on the <strong>Motor Vehicles (Amendment) Act 2019</strong>. Some states have additional surcharges or reduced rates. Always verify with your local RTO. Repeat offence fines shown are minimums.</span>
+            </div>
+
+            <div class="challan-grid">
+
+                <!-- LEFT: Filters + Violations -->
+                <div class="challan-card">
+                    <div class="challan-card-title">Select Violations / उल्लंघन चुनें</div>
+
+                    <div class="challan-field">
+                        <label>Filter by Category</label>
+                        <select class="challan-select" id="violCategoryFilter" onchange="filterViolations()">
+                            <option value="all">All Categories</option>
+                            <option value="documents">Documents &amp; Licensing</option>
+                            <option value="safety">Safety &amp; Protective Gear</option>
+                            <option value="speed">Speed &amp; Racing</option>
+                            <option value="alcohol">Alcohol &amp; Drugs</option>
+                            <option value="misc">Miscellaneous</option>
+                        </select>
+                    </div>
+
+                    <div class="challan-field">
+                        <div class="viol-list-header">
+                            <label style="margin-bottom:0;">Search Violations</label>
+                            <span class="selected-count" id="selectedCount">0 selected</span>
+                        </div>
+                        <input class="search-violations" id="violSearch" placeholder="e.g. helmet, license, drunk..." oninput="filterViolations()" />
+                    </div>
+
+                    <div class="violation-checkboxes" id="violationList"></div>
+
+                    <label class="repeat-toggle">
+                        <input type="checkbox" id="repeatOffender" onchange="updateSelectedCount()" />
+                        🔁 Repeat Offender (doubles applicable fines)
+                    </label>
+                </div>
+
+                <!-- RIGHT: Context + Calculate -->
+                <div style="display:flex;flex-direction:column;gap:16px;">
+                    <div class="challan-card">
+                        <div class="challan-card-title">Challan Context</div>
+
+                        <div class="challan-field">
+                            <label>State / राज्य</label>
+                            <select class="challan-select" id="challanState">
+                                <option value="">General (Central Act)</option>
+                                <optgroup label="States">
+                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                <option value="Assam">Assam</option>
+                                <option value="Bihar">Bihar</option>
+                                <option value="Chhattisgarh">Chhattisgarh</option>
+                                <option value="Goa">Goa</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Haryana">Haryana</option>
+                                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                <option value="Jharkhand">Jharkhand</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Kerala">Kerala</option>
+                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Manipur">Manipur</option>
+                                <option value="Meghalaya">Meghalaya</option>
+                                <option value="Mizoram">Mizoram</option>
+                                <option value="Nagaland">Nagaland</option>
+                                <option value="Odisha">Odisha</option>
+                                <option value="Punjab">Punjab</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Sikkim">Sikkim</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Telangana">Telangana</option>
+                                <option value="Tripura">Tripura</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Uttarakhand">Uttarakhand</option>
+                                <option value="West Bengal">West Bengal</option>
+                                </optgroup>
+                                <optgroup label="Union Territories">
+                                <option value="Andaman &amp; Nicobar Islands">Andaman &amp; Nicobar Islands</option>
+                                <option value="Chandigarh">Chandigarh</option>
+                                <option value="Dadra &amp; Nagar Haveli">Dadra &amp; Nagar Haveli</option>
+                                <option value="Delhi">Delhi (NCT)</option>
+                                <option value="Jammu &amp; Kashmir">Jammu &amp; Kashmir</option>
+                                <option value="Ladakh">Ladakh</option>
+                                <option value="Lakshadweep">Lakshadweep</option>
+                                <option value="Puducherry">Puducherry</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="challan-field">
+                            <label>Vehicle Type / वाहन प्रकार</label>
+                            <select class="challan-select" id="vehicleType">
+                                <option value="two">Two Wheeler</option>
+                                <option value="four">Four Wheeler / Car</option>
+                                <option value="three">Three Wheeler / Auto</option>
+                                <option value="heavy">Heavy / Commercial Vehicle</option>
+                            </select>
+                        </div>
+
+                        <div class="challan-field">
+                            <label>Challan Date (optional)</label>
+                            <input type="date" class="challan-input" id="challanDate" />
+                        </div>
+
+                        <button class="calc-btn" onclick="calculateChallan()">⚖️ Calculate Challan</button>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div class="result-panel" id="resultPanel">
+                        <div class="result-header">
+                            <h3>Challan Summary / चालान सारांश</h3>
+                            <span class="result-badge" id="resultStateBadge">Central Act</span>
+                        </div>
+                        <div class="result-body" id="resultBody"></div>
+                        <div class="result-total">
+                            <span class="total-label">Total Challan Amount</span>
+                            <span class="total-amt" id="totalAmt">₹0</span>
+                        </div>
+                        <div class="result-actions">
+                            <button class="action-btn" onclick="copyResult()">📋 Copy Summary</button>
+                            <button class="action-btn" onclick="clearChallan()">🗑 Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ── STATE LAW LOOKUP VIEW ── -->
+        <div class="statelaw-view" id="statelawView">
+
+            <div class="sl-header">
+                <div class="sl-header-icon">📜</div>
+                <div>
+                    <h2>State Law Lookup &nbsp;<span style="font-size:13px;font-weight:500;color:var(--muted);">&#2352;&#2366;&#2332;&#2381;&#2351; &#2325;&#2366;&#2344;&#2370;&#2344; &#2326;&#2379;&#2332;</span></h2>
+                    <p>Browse state-specific traffic laws, fines &amp; MV Act 2019 provisions</p>
+                </div>
+            </div>
+
+            <!-- State picker -->
+            <div>
+                <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Select a State / &#2352;&#2366;&#2332;&#2381;&#2351; &#x91A;&#x941;&#x928;&#x947;&#x902;</div>
+                <div class="sl-state-grid" id="slStateGrid"></div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="sl-toolbar">
+                <input class="sl-search" id="slSearch" placeholder="Search laws, sections, keywords…" oninput="renderLaws()" />
+                <select class="sl-cat-filter" id="slCatFilter" onchange="renderLaws()">
+                    <option value="all">All Categories</option>
+                    <option value="speed">Speed Limits</option>
+                    <option value="alcohol">Alcohol &amp; Drugs</option>
+                    <option value="safety">Safety Equipment</option>
+                    <option value="documents">Documents</option>
+                    <option value="roads">Road Rules</option>
+                    <option value="environment">Environment</option>
+                </select>
+                <span class="sl-results-count" id="slCount">0 laws found</span>
+            </div>
+
+            <div class="sl-notice">
+                ℹ️ <span>Laws shown combine the <strong>MV Act 2019</strong> baseline with state-specific amendments. Some states may have enacted further local rules. Always verify with your state RTO or official gazette.</span>
+            </div>
+
+            <!-- Law cards -->
+            <div class="sl-cards" id="slCards"></div>
+
+        </div>
+
+        <!-- ── VIOLATION DIRECTORY ── -->
+        <div class="page-view" id="violDirView">
+            <div class="page-header">
+                <div class="page-header-icon" style="background:#fee2e2;">&#128697;</div>
+                <div>
+                    <h2>Violation Directory &nbsp;<span style="font-size:13px;font-weight:500;color:var(--muted);">&#2313;&#2354;&#2381;&#2354;&#2306;&#2328;&#2344; &#2344;&#2367;&#2352;&#2381;&#2342;&#2375;&#2358;&#2367;&#2325;&#2366;</span></h2>
+                    <p>Complete directory of all traffic violations under the Motor Vehicles Act 2019</p>
+                </div>
+            </div>
+            <div class="vd-filters">
+                <input class="vd-search" id="vdSearch" placeholder="Search violation, section, keyword..." oninput="renderViolDir()" />
+                <span class="vd-count" id="vdCount">0 violations</span>
+            </div>
+            <div class="vd-cat-chips" id="vdChips"></div>
+            <div class="vd-table-wrap">
+                <table class="vd-table">
+                    <thead>
+                        <tr>
+                            <th>Violation</th>
+                            <th>Section</th>
+                            <th>Category</th>
+                            <th>1st Fine</th>
+                            <th>Repeat Fine</th>
+                            <th style="width:80px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="vdTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── MY DASHBOARD ── -->
+        <div class="page-view" id="dashboardView">
+            <div class="page-header">
+                <div class="page-header-icon" style="background:#ede9fe;">&#128202;</div>
+                <div>
+                    <h2>My Dashboard &nbsp;<span style="font-size:13px;font-weight:500;color:var(--muted);">&#2350;&#2375;&#2352;&#2366; &#2337;&#2376;&#2358;&#2348;&#2379;&#2352;&#2381;&#2337;</span></h2>
+                    <p>Your activity, stats and quick links</p>
+                </div>
+            </div>
+            <!-- Stat cards -->
+            <div class="dash-grid" id="dashStats"></div>
+            <!-- Quick actions -->
+            <div class="dash-section-title">Quick Actions</div>
+            <div class="dash-quick">
+                <button class="dash-quick-btn" onclick="showView('chat')">
+                    <span class="dq-icon">&#129302;</span>
+                    <div class="dq-text"><div class="dq-title">Ask AI Chatbot</div><div class="dq-sub">Get instant traffic law answers</div></div>
+                </button>
+                <button class="dash-quick-btn" onclick="showView('challan')">
+                    <span class="dq-icon">&#129534;</span>
+                    <div class="dq-text"><div class="dq-title">Calculate Challan</div><div class="dq-sub">Estimate your fine amount</div></div>
+                </button>
+                <button class="dash-quick-btn" onclick="showView('statelaws')">
+                    <span class="dq-icon">&#128220;</span>
+                    <div class="dq-text"><div class="dq-title">State Law Lookup</div><div class="dq-sub">Browse state-specific laws</div></div>
+                </button>
+                <button class="dash-quick-btn" onclick="showView('violdir')">
+                    <span class="dq-icon">&#128697;</span>
+                    <div class="dq-text"><div class="dq-title">Violation Directory</div><div class="dq-sub">Browse all MV Act offences</div></div>
+                </button>
+            </div>
+            <!-- Recent activity -->
+            <div class="dash-section-title">Recent Activity</div>
+            <div class="dash-recent" id="dashRecent"></div>
+        </div>
+
+        <!-- ── OFFLINE SAVES ── -->
+        <div class="page-view" id="savesView">
+            <div class="page-header">
+                <div class="page-header-icon" style="background:#d1fae5;">&#11093;</div>
+                <div>
+                    <h2>Offline Saves &nbsp;<span style="font-size:13px;font-weight:500;color:var(--muted);">&#2911;&#2347;&#2952;&#2354;&#2366;&#2907;&#2344; &#2360;&#2375;&#2357;</span></h2>
+                    <p>Laws and violations you have bookmarked — always available offline</p>
+                </div>
+            </div>
+            <div class="saves-toolbar">
+                <input class="saves-search" id="savesSearch" placeholder="Search your saves..." oninput="renderSaves()" />
+                <select class="saves-filter" id="savesFilter" onchange="renderSaves()">
+                    <option value="all">All Types</option>
+                    <option value="law">Laws</option>
+                    <option value="violation">Violations</option>
+                </select>
+                <button class="saves-clear-btn" onclick="clearAllSaves()">&#128465; Clear All</button>
+                <span class="saves-count" id="savesCount">0 saved</span>
+            </div>
+            <div class="saves-grid" id="savesGrid"></div>
+        </div>
+
+    </div>
+
+    <script>
+        let lang = 'en';
+        let messages = [];
+        let isLoading = false;
+
+        /* ── VIEW SWITCHING ── */
+        function showView(view) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            const navItems = document.querySelectorAll('.nav-item');
+            const navMap = { chat:0, challan:1, statelaws:2, violdir:3, dashboard:4, saves:5 };
+            if (navMap[view] !== undefined) navItems[navMap[view]]?.classList.add('active');
+
+            const chatWrap    = document.querySelector('.chat-wrap');
+            const challanView = document.getElementById('challanView');
+            const slView      = document.getElementById('statelawView');
+            const violDirView = document.getElementById('violDirView');
+            const dashView    = document.getElementById('dashboardView');
+            const savesView   = document.getElementById('savesView');
+            const contextBar  = document.querySelector('.context-bar');
+
+            // Hide all
+            chatWrap.style.display = 'none';
+            [challanView, slView, violDirView, dashView, savesView]
+                .forEach(v => v.classList.remove('active'));
+            contextBar.style.display = 'none';
+
+            if (view === 'chat') {
+                chatWrap.style.display = 'flex';
+                contextBar.style.display = 'flex';
+            } else if (view === 'challan') {
+                challanView.classList.add('active');
+                const ts = document.getElementById('topStateSelect').value;
+                if (ts) document.getElementById('challanState').value = ts;
+            } else if (view === 'statelaws') {
+                slView.classList.add('active');
+                const ts = document.getElementById('topStateSelect').value;
+                if (ts) { slSelectedState = ts; highlightStateBtn(); renderLaws(); }
+            } else if (view === 'violdir') {
+                violDirView.classList.add('active');
+                renderViolDir();
+            } else if (view === 'dashboard') {
+                dashView.classList.add('active');
+                renderDashboard();
+            } else if (view === 'saves') {
+                savesView.classList.add('active');
+                renderSaves();
+            }
+            // Track page view in activity
+            if (view !== 'chat') trackActivity({ type: 'nav', title: view, icon: '🧭', iconBg: '#f3f4f6' });
+        }
+
+        /* ══════════════════════════════════════════
+           STATE LAW LOOKUP DATA & LOGIC
+        ══════════════════════════════════════════ */
+
+        // Emoji flags / abbreviations per state
+        // Load from external data/states.js if provided, else use built-in fallback
+        let statesMeta = window.DL_STATES || [
+            // ── 28 States ──
+            { name: 'Andhra Pradesh',            abbr: 'AP', flag: '🌊', type: 'state' },
+            { name: 'Arunachal Pradesh',          abbr: 'AR', flag: '🏔️', type: 'state' },
+            { name: 'Assam',                      abbr: 'AS', flag: '🫖', type: 'state' },
+            { name: 'Bihar',                      abbr: 'BR', flag: '🪔', type: 'state' },
+            { name: 'Chhattisgarh',               abbr: 'CG', flag: '🌳', type: 'state' },
+            { name: 'Goa',                        abbr: 'GA', flag: '🏖️', type: 'state' },
+            { name: 'Gujarat',                    abbr: 'GJ', flag: '🦁', type: 'state' },
+            { name: 'Haryana',                    abbr: 'HR', flag: '🌾', type: 'state' },
+            { name: 'Himachal Pradesh',           abbr: 'HP', flag: '🏔️', type: 'state' },
+            { name: 'Jharkhand',                  abbr: 'JH', flag: '⛏️', type: 'state' },
+            { name: 'Karnataka',                  abbr: 'KA', flag: '🐘', type: 'state' },
+            { name: 'Kerala',                     abbr: 'KL', flag: '🌴', type: 'state' },
+            { name: 'Madhya Pradesh',             abbr: 'MP', flag: '🐯', type: 'state' },
+            { name: 'Maharashtra',                abbr: 'MH', flag: '🏙️', type: 'state' },
+            { name: 'Manipur',                    abbr: 'MN', flag: '💃', type: 'state' },
+            { name: 'Meghalaya',                  abbr: 'ML', flag: '☁️', type: 'state' },
+            { name: 'Mizoram',                    abbr: 'MZ', flag: '🌿', type: 'state' },
+            { name: 'Nagaland',                   abbr: 'NL', flag: '🦅', type: 'state' },
+            { name: 'Odisha',                     abbr: 'OD', flag: '🛕', type: 'state' },
+            { name: 'Punjab',                     abbr: 'PB', flag: '🌾', type: 'state' },
+            { name: 'Rajasthan',                  abbr: 'RJ', flag: '🐪', type: 'state' },
+            { name: 'Sikkim',                     abbr: 'SK', flag: '🏔️', type: 'state' },
+            { name: 'Tamil Nadu',                 abbr: 'TN', flag: '🪄', type: 'state' },
+            { name: 'Telangana',                  abbr: 'TS', flag: '💻', type: 'state' },
+            { name: 'Tripura',                    abbr: 'TR', flag: '🌺', type: 'state' },
+            { name: 'Uttar Pradesh',              abbr: 'UP', flag: '🕌', type: 'state' },
+            { name: 'Uttarakhand',                abbr: 'UK', flag: '⛰️', type: 'state' },
+            { name: 'West Bengal',                abbr: 'WB', flag: '🎨', type: 'state' },
+            // ── 8 Union Territories ──
+            { name: 'Andaman & Nicobar Islands',  abbr: 'AN', flag: '🏝️', type: 'ut' },
+            { name: 'Chandigarh',                 abbr: 'CH', flag: '🏛️', type: 'ut' },
+            { name: 'Dadra & Nagar Haveli',       abbr: 'DD', flag: '🌿', type: 'ut' },
+            { name: 'Delhi',                      abbr: 'DL', flag: '🏹', type: 'ut' },
+            { name: 'Jammu & Kashmir',            abbr: 'JK', flag: '❄️', type: 'ut' },
+            { name: 'Ladakh',                     abbr: 'LA', flag: '🏔️', type: 'ut' },
+            { name: 'Lakshadweep',                abbr: 'LD', flag: '🌊', type: 'ut' },
+            { name: 'Puducherry',                 abbr: 'PY', flag: '🇫🇷', type: 'ut' },
+        ];
+
+        let slSelectedState = '';
+
+        // Law database — central + state-specific entries
+        // Load from external data/laws.js if provided, else use built-in fallback
+        let stateLaws = window.DL_LAWS || [
+            // ── SPEED LIMITS ──────────────────────────────────
+            {
+                id: 'sl_speed_gen', title: 'General Speed Limits',
+                section: 'Sec 183 MVA 2019', category: 'speed', icon: '🚦', iconBg: '#fee2e2',
+                fine: '₹1,000 – ₹2,000', states: 'all',
+                summary: 'General speed limit rules under the Motor Vehicles Act 2019. Maximum speed varies by road type and vehicle class.',
+                details: {
+                    'Fine (1st offence)': '₹1,000', 'Fine (Repeat)': '₹2,000',
+                    'Vehicle Classes': 'All vehicles', 'Enacted': 'Sept 2019'
+                },
+                extra: 'Urban roads: 50 km/h | State highways: 80 km/h | National highways: 100 km/h (cars), 80 km/h (heavy vehicles). Speed limits near schools & hospitals are typically 30 km/h.'
+            },
+            {
+                id: 'sl_speed_dl', title: 'Delhi Urban Speed Limits',
+                section: 'Delhi MVA Amendment', category: 'speed', icon: '🏹', iconBg: '#fee2e2',
+                fine: '₹2,000', states: ['Delhi'],
+                summary: 'Delhi enforces stricter speed limits in urban zones enforced via AIS-140 speed surveillance cameras.',
+                details: {
+                    'Inner urban limit': '50 km/h', 'School zones': '30 km/h',
+                    'Expressways': '100 km/h', 'E-challans': 'Yes – camera enforced'
+                },
+                extra: 'The Delhi government deploys over 300 speed-detection cameras on major stretches. Violations are automatically chalaned to the vehicle owner via SMS.'
+            },
+            {
+                id: 'sl_speed_mh', title: 'Maharashtra Expressway Speed Rules',
+                section: 'MH Motor Vehicles Act', category: 'speed', icon: '🛵', iconBg: '#fee2e2',
+                fine: '₹1,000 – ₹5,000', states: ['Maharashtra'],
+                summary: 'Maharashtra enforces speed limits on Mumbai-Pune Expressway and other expressways with dedicated speed cameras.',
+                details: {
+                    'Expressway max': '120 km/h (cars)', '2-Wheeler limit': '80 km/h',
+                    'Heavy vehicles': '60 km/h', 'Cameras': 'ANPR + Speed guns'
+                },
+                extra: 'Mumbai-Pune Expressway is one of the most surveilled roads. Night driving between 11 PM–5 AM at over 80 km/h may attract additional penalties.'
+            },
+            {
+                id: 'sl_speed_tn', title: 'Tamil Nadu Speed Limits',
+                section: 'TN MVA Amendment 2020', category: 'speed', icon: '🚗', iconBg: '#fee2e2',
+                fine: '₹800 – ₹1,500', states: ['Tamil Nadu'],
+                summary: 'Tamil Nadu has enforced specific limits for National Highways and State Highways within the state.',
+                details: {
+                    'NH max (car)': '100 km/h', 'SH max': '80 km/h',
+                    'Urban zones': '50 km/h', 'Repeat fine': '₹1,500'
+                },
+                extra: 'TN has integrated speed monitoring on NH 44 and NH 48 with electronic challan systems managed by the Traffic Police.'
+            },
+            // ── ALCOHOL & DRUGS ───────────────────────────────
+            {
+                id: 'sl_drunk_central', title: 'Drunk Driving — Central Law',
+                section: 'Sec 185 MVA 2019', category: 'alcohol', icon: '🍻', iconBg: '#fce7f3',
+                fine: '₹10,000 (1st) / ₹15,000 (repeat)', states: 'all',
+                summary: 'Driving with blood alcohol content above 30 mg per 100 ml is a punishable offence.',
+                details: {
+                    'BAC limit': '30 mg / 100 ml blood', '1st offence': '₹10,000 or 6 months jail',
+                    'Repeat (3 yrs)': '₹15,000 or 2 yrs jail', 'Test': 'Breathalyser / blood test'
+                },
+                extra: 'Police can demand a breathalyser test at any time. Refusal to provide a sample is treated equivalent to a positive test result.'
+            },
+            {
+                id: 'sl_drunk_dl', title: 'Delhi Zero-Tolerance Drunk Driving',
+                section: 'Delhi Traffic Police Rules', category: 'alcohol', icon: '❌', iconBg: '#fce7f3',
+                fine: '₹10,000 + imprisonment', states: ['Delhi'],
+                summary: 'Delhi Police conducts nightly drunk driving checks especially on weekends and holidays.',
+                details: {
+                    'BAC limit': '30 mg/100 ml', 'Licence': 'Suspended immediately',
+                    'Repeat action': 'FIR under IPC 304A', 'Naka checks': 'Daily after 10 PM'
+                },
+                extra: 'Delhi sees the highest number of drunk-driving arrests in India. A conviction for causing death while drunk driving may lead to culpable homicide charges under IPC.'
+            },
+            {
+                id: 'sl_drunk_ka', title: 'Karnataka Drunk Driving Rules',
+                section: 'KA MVA + Excise Act', category: 'alcohol', icon: '🛑', iconBg: '#fce7f3',
+                fine: '₹10,000 + potential jail', states: ['Karnataka'],
+                summary: 'Karnataka runs Operation SAAKSHA — a dedicated anti-drunk-driving programme in Bengaluru.',
+                details: {
+                    'Fine': '₹10,000', 'Jail': 'Up to 6 months',
+                    'Licence': 'Suspended 3 months', 'Night checks': 'Weekends in Bengaluru'
+                },
+                extra: 'The Bengaluru City Traffic Police (BCTP) uses portable breathalysers and conducts over 10,000 drunk-driving tests monthly.'
+            },
+            // ── SAFETY EQUIPMENT ──────────────────────────────
+            {
+                id: 'sl_helmet_central', title: 'Helmet Rule — Central',
+                section: 'Sec 194D MVA 2019', category: 'safety', icon: '🪖', iconBg: '#d1fae5',
+                fine: '₹1,000 + DL suspend 3 months', states: 'all',
+                summary: 'Every rider and pillion on a two-wheeler must wear an ISI-marked helmet. Children below 4 years are exempt.',
+                details: {
+                    'Fine': '₹1,000', 'DL Suspension': '3 months',
+                    'Standard': 'ISI-marked (BIS)', 'Pillion': 'Also mandatory'
+                },
+                extra: 'Helmets must conform to IS:4151 specifications. Open-face helmets without a visor are not always accepted by traffic police. Fancy/non-ISI helmets attract the same fine.'
+            },
+            {
+                id: 'sl_helmet_mh', title: 'Maharashtra Helmet Law',
+                section: 'MH MVA Amendment', category: 'safety', icon: '🛑', iconBg: '#d1fae5',
+                fine: '₹500 urban / ₹1,000 highway', states: ['Maharashtra'],
+                summary: 'Maharashtra enforces ISI-marked helmet use strictly in Mumbai, Pune, and Nagpur. CCTV-based enforcement is active.',
+                details: {
+                    'Mumbai fine': '₹500', 'Highway fine': '₹1,000',
+                    'CCTV enforcement': 'Active in Mumbai', 'Children rule': 'Below 4 yrs exempt'
+                },
+                extra: 'Maharashtra has also introduced rules requiring pillion passengers to wear helmets on expressways with fines starting at ₹500.'
+            },
+            {
+                id: 'sl_seatbelt_central', title: 'Seat Belt Law — Central',
+                section: 'Sec 194B MVA 2019', category: 'safety', icon: '🔗', iconBg: '#d1fae5',
+                fine: '₹1,000', states: 'all',
+                summary: 'Driver and all passengers must wear seatbelts. Children below 14 must sit in the rear seat.',
+                details: {
+                    'Fine': '₹1,000', 'Applies to': 'All occupants',
+                    'Rear seat': 'Mandatory since 2022', 'Child rule': 'Below 14 yrs – rear seat'
+                },
+                extra: 'From January 2023, seatbelt reminders are mandatory for all new cars (Rule 138F). Airbags trigger faster when seatbelts are worn.'
+            },
+            {
+                id: 'sl_sb_dl', title: 'Delhi Rear Seatbelt Enforcement',
+                section: 'Delhi Traffic Police Circular 2022', category: 'safety', icon: '🔐', iconBg: '#d1fae5',
+                fine: '₹1,000 per occupant', states: ['Delhi'],
+                summary: 'Delhi made rear seatbelt enforcement a priority after October 2022 following a high-profile accident.',
+                details: {
+                    'Fine (driver)': '₹1,000', 'Fine (rear pax)': '₹1,000 (driver liable)',
+                    'Checkpoints': 'Regular surprise checks', 'Year effective': '2022'
+                },
+                extra: 'Delhi Police issued a special advisory making drivers responsible for ensuring all rear passengers wear seatbelts before the car moves.'
+            },
+            {
+                id: 'sl_child_seat', title: 'Child Safety Restraint Rule',
+                section: 'Sec 194B(3) MVA 2019', category: 'safety', icon: '👶', iconBg: '#d1fae5',
+                fine: '₹1,000 + DL suspended', states: 'all',
+                summary: 'Children below 4 years must be secured in an age-appropriate child restraint system. Speed limit 40 km/h for vehicle with infants.',
+                details: {
+                    'Fine': '₹1,000', 'DL Suspension': '3 months',
+                    'Child age': 'Below 4 years', 'Speed when infant aboard': 'Max 40 km/h'
+                },
+                extra: 'Based on MoRTH notification 2022, children in the age group 9 months–4 years should be secured in a dedicated car seat. Infants below 9 months must be held by an adult in the rear.'
+            },
+            // ── DOCUMENTS ─────────────────────────────────────
+            {
+                id: 'sl_dl_rule', title: 'Driving Licence Requirements',
+                section: 'Sec 181 MVA 2019', category: 'documents', icon: '📌', iconBg: '#ede9fe',
+                fine: '₹5,000 (1st) / ₹10,000 (repeat)', states: 'all',
+                summary: 'A valid driving licence is mandatory. LMV licence is required for cars; different categories for 2W, 3W, transport vehicles.',
+                details: {
+                    '1st fine': '₹5,000', 'Repeat fine': '₹10,000',
+                    'Min age (2W/4W)': '18 years', 'Min age (commercial)': '20 years'
+                },
+                extra: 'Learner licence is valid for 6 months. You must carry original DL or a DigiLocker copy (accepted as per IT Act 2000). DigiLocker e-RC and e-DL are legally valid documents.'
+            },
+            {
+                id: 'sl_insurance', title: 'Third-Party Insurance Mandatory',
+                section: 'Sec 196 MVA 2019', category: 'documents', icon: '🛡️', iconBg: '#ede9fe',
+                fine: '₹2,000 (1st) / ₹4,000 (repeat)', states: 'all',
+                summary: 'All motor vehicles must have at least third-party insurance. Driving without insurance is a criminal offence.',
+                details: {
+                    '1st fine': '₹2,000 or 3 months jail', 'Repeat fine': '₹4,000 or 3 months jail',
+                    'Min cover': 'Third-party liability', 'Validity': 'Must be current'
+                },
+                extra: 'Third-party insurance is mandatory under the Motor Vehicles Act. e-Insurance documents from VAHAN/DigiLocker are accepted by police at checkpoints across India.'
+            },
+            {
+                id: 'sl_puc', title: 'Pollution Under Control (PUC) Certificate',
+                section: 'Sec 190(2) MVA 2019', category: 'documents', icon: '🌿', iconBg: '#ede9fe',
+                fine: '₹1,000 (1st) / ₹2,000 (repeat)', states: 'all',
+                summary: 'A valid PUC certificate must be carried for all vehicles. Petrol vehicles must renew every 6 months, diesel every 3 months.',
+                details: {
+                    '1st fine': '₹1,000', 'Repeat fine': '₹2,000',
+                    'Petrol validity': '6 months', 'Diesel validity': '3 months'
+                },
+                extra: 'Delhi and NCR enforce PUC checks strictly due to winter smog. Vehicles without PUC may be impounded in Delhi during severe pollution emergencies (AQI > 400).'
+            },
+            {
+                id: 'sl_puc_dl', title: 'Delhi PUC Strict Enforcement',
+                section: 'Delhi Pollution Control Committee Rules', category: 'documents', icon: '🌫️', iconBg: '#ede9fe',
+                fine: '₹10,000 (court imposed)', states: ['Delhi'],
+                summary: 'Delhi courts and traffic police have imposed much higher fines during pollution emergencies.',
+                details: {
+                    'Standard fine': '₹1,000 – ₹2,000', 'Emergency fine': 'Up to ₹10,000',
+                    'GRAP active': 'Vehicle can be seized', 'e-Challan': 'Camera enforced'
+                },
+                extra: 'During GRAP Stage 3 and 4 (AQI > 350), BS3 petrol and BS4 diesel vehicles are banned from plying in Delhi NCR. Violation leads to vehicle seizure.'
+            },
+            // ── ROAD RULES ────────────────────────────────────
+            {
+                id: 'sl_redlight', title: 'Red Light Jumping',
+                section: 'Sec 177 MVA 2019', category: 'roads', icon: '🚦', iconBg: '#fff7ed',
+                fine: '₹500 (1st) / ₹1,500 (repeat)', states: 'all',
+                summary: 'Running a red traffic signal is punishable. Camera-based automatic challans issued in most metro cities.',
+                details: {
+                    '1st fine': '₹500', 'Repeat fine': '₹1,500',
+                    'Camera cities': 'Delhi, Mumbai, Bengaluru, Chennai, Hyderabad', 'Method': 'ANPR / Red-light camera'
+                },
+                extra: 'Many cities use ANPR cameras that automatically photograph the vehicle and issue an e-challan. Challans can be paid online via Parivahan.gov.in.'
+            },
+            {
+                id: 'sl_mobile', title: 'Mobile Phone Use While Driving',
+                section: 'Sec 184 MVA 2019', category: 'roads', icon: '📱', iconBg: '#fff7ed',
+                fine: '₹1,000', states: 'all',
+                summary: 'Using a handheld mobile phone while driving is banned. Hands-free devices are permitted.',
+                details: {
+                    'Fine': '₹1,000', 'Hands-free': 'Permitted',
+                    'Applies to': 'All motor vehicle drivers', 'Repeat': 'Same fine'
+                },
+                extra: 'Mounting a phone on dashboard for navigation is generally permissible, but holding it in hand while the vehicle is in motion is a violation even if using speakerphone.'
+            },
+            {
+                id: 'sl_wrongside', title: 'Wrong Side / Wrong Lane Driving',
+                section: 'Sec 184 MVA 2019', category: 'roads', icon: '↩️', iconBg: '#fff7ed',
+                fine: '₹1,000 – ₹5,000', states: 'all',
+                summary: 'Driving against traffic flow or in designated contra-flow lanes is dangerous and heavily penalised.',
+                details: {
+                    'Wrong side fine': '₹1,000', 'Dangerous driving': '₹5,000',
+                    'Camera proof': 'Increasingly used', 'Repeat': 'Criminal action possible'
+                },
+                extra: 'Wrong-side driving on undivided roads is penalised under Sec 184 (dangerous driving) which can attract up to ₹5,000 and even imprisonment for repeat offenders.'
+            },
+            {
+                id: 'sl_emergency', title: 'Obstructing Emergency Vehicles',
+                section: 'Sec 194E MVA 2019', category: 'roads', icon: '🚑', iconBg: '#fff7ed',
+                fine: '₹10,000', states: 'all',
+                summary: 'Not giving way to ambulances, fire engines, or police vehicles is punishable with a steep fine.',
+                details: {
+                    'Fine': '₹10,000', 'Applies to': 'Ambulance, Fire, Police',
+                    'Method': 'Move to left and stop', 'Enactment': 'Sept 2019'
+                },
+                extra: "India's Green Corridor concept requires all lanes to clear for organ-transport vehicles. Traffic police and highway patrol can immediately fine vehicles blocking emergency passage."
+            },
+            // ── ENVIRONMENT ───────────────────────────────────
+            {
+                id: 'sl_horn', title: 'Misuse of Horn / Noise Pollution',
+                section: 'Sec 190(2) MVA 2019', category: 'environment', icon: '🔊', iconBg: '#ecfdf5',
+                fine: '₹1,000 – ₹2,000', states: 'all',
+                summary: 'Unnecessary horn use in silent zones (near hospitals, schools) is an offence. Modified/pressure horns are banned.',
+                details: {
+                    '1st fine': '₹1,000', 'Repeat fine': '₹2,000',
+                    'Silent zones': '100 m from hospitals/schools', 'Modified horns': 'Banned under Rule 119'
+                },
+                extra: 'Air horn (pressure horn) usage is banned under Central Motor Vehicles Rules 1989, Rule 119. Use of multi-tone horns is also prohibited. Violations attract fines under Sec 190.'
+            },
+            {
+                id: 'sl_evpolicy_dl', title: 'EV Incentive Policy — Delhi',
+                section: 'Delhi EV Policy 2020', category: 'environment', icon: '⚡', iconBg: '#ecfdf5',
+                fine: 'N/A (incentive policy)', states: ['Delhi'],
+                summary: 'Delhi offers purchase incentives for EV buyers and has announced phase-out of older petrol/diesel vehicles.',
+                details: {
+                    '2W EV subsidy': '₹5,000/kWh (max ₹30,000)', '4W EV subsidy': '₹10,000/kWh (max ₹1.5L)',
+                    'BS3 petrol ban': 'Planned from 2027', 'Road tax': 'Waived for EVs'
+                },
+                extra: "Delhi plans to be India's first state to have 25% of all new vehicle registrations as EVs by 2024 under the Switch Delhi campaign."
+            },
+            // \u2500\u2500 ANDHRA PRADESH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_ap_speed', title:'AP Outer Ring Road Speed Rules', section:'AP Motor Vehicles Rules', category:'speed', icon:'\ud83d\udea6', iconBg:'#fee2e2', fine:'\u20b91,000\u2013\u20b92,000', states:['Andhra Pradesh'],
+              summary:'Andhra Pradesh enforces strict speed limits on the Hyderabad Outer Ring Road and NH-16 Krishna-Godavari corridors.',
+              details:{'ORR limit (car)':'100 km/h','NH-16 limit':'100 km/h','Urban zones':'50 km/h','Camera system':'ANPR active'},
+              extra:'AP has deployed over 200 ANPR cameras on NH-16. Challans are sent via SMS directly to registered vehicle owners within 48 hours of detection.' },
+            { id:'sl_ap_drunk', title:'Andhra Pradesh Drunk Driving Enforcement', section:'AP Excise & MV Act', category:'alcohol', icon:'\ud83d\uded1', iconBg:'#fce7f3', fine:'\u20b910,000 + jail', states:['Andhra Pradesh'],
+              summary:'AP runs "Operation Thunder" — regular night naka checks across Vijayawada, Visakhapatnam, and Tirupati.',
+              details:{'BAC limit':'30 mg/100 ml','Night checks':'Thur\u2013Sun after 10 PM','Licence':'Suspended immediately','Repeat':'FIR filed'},
+              extra:'Tirupati-Tirumala Ghat Road has a complete ban on drunk driving with enhanced police presence during temple festivals.' },
+            // \u2500\u2500 ARUNACHAL PRADESH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_ar_permit', title:'Arunachal Pradesh Inner Line Permit (Vehicles)', section:'AP (Protection of Interest of Local People) Act', category:'documents', icon:'\ud83d\udccc', iconBg:'#ede9fe', fine:'Vehicle seizure', states:['Arunachal Pradesh'],
+              summary:'Non-resident vehicles entering protected areas of Arunachal Pradesh require an Inner Line Permit. Special permits for commercial vehicles.',
+              details:{'ILP required':'Yes for non-residents','Commercial vehicles':'Separate permit','Border areas':'Additional restrictions','Issued by':'DC office / online'},
+              extra:'Arunachal Pradesh borders China and Myanmar. Certain border districts like Tawang and Anjaw require additional Protected Area Permits (PAP) beyond ILP.' },
+            { id:'sl_ar_mountain', title:'Arunachal Mountain Road Rules', section:'AP PWD Guidelines 2018', category:'speed', icon:'\u26f0\ufe0f', iconBg:'#fee2e2', fine:'\u20b9500\u2013\u20b91,000', states:['Arunachal Pradesh'],
+              summary:'Hill roads in Arunachal Pradesh have strict speed limits and one-way restrictions during monsoon.',
+              details:{'Mountain roads':'Max 30 km/h','Hairpin bends':'Max 15 km/h','Monsoon (June\u2013Sept)':'One-way on many passes','Night driving':'Discouraged above 2000 m'},
+              extra:'The Sela Pass (13,700 ft) and Bomdila corridors have conditional traffic — single lanes managed by BRO. Night driving is strongly discouraged due to avalanche risk.' },
+            // \u2500\u2500 ASSAM \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_as_flood', title:'Assam Flood Season Driving Restrictions', section:'Assam Disaster Management Rules', category:'roads', icon:'\ud83c\udf0a', iconBg:'#fff7ed', fine:'Vehicle seized if ignoring', states:['Assam'],
+              summary:'During Brahmaputra floods (June\u2013August), certain embankment roads and low-lying NH sections are closed or restricted to emergency vehicles only.',
+              details:{'Flood season':'June\u2013August','Restricted roads':'Embankment roads','Heavy vehicles':'Banned during alerts','Authority':'District Collector'},
+              extra:'The Kaziranga National Park highway (NH-715) is regularly closed during floods causing rhino displacement. Vehicles found violating closures face immediate seizure.' },
+            { id:'sl_as_overload', title:'Assam Overloading Crackdown', section:'Sec 194 MVA + Assam Rules', category:'safety', icon:'\ud83d\ude9b', iconBg:'#d1fae5', fine:'\u20b920,000+', states:['Assam'],
+              summary:'Assam conducts regular overloading checks on NH-27 and the Kaziranga stretch to protect road surfaces and endangered wildlife.',
+              details:{'Fine (goods)':'\u20b920,000+','Weigh bridges':'NH-27, NH-715','Wildlife zone':'Strict enforcement','Repeat':'Vehicle impounded'},
+              extra:'Overloaded trucks on the Kaziranga highway are a major cause of rhino deaths and road accidents. Assam Police runs dedicated campaigns during paddy harvest months.' },
+            // \u2500\u2500 BIHAR \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_br_prohibition', title:'Bihar Dry State — Alcohol Transport Ban', section:'Bihar Prohibition & Excise Act 2016', category:'alcohol', icon:'\ud83d\udeab', iconBg:'#fce7f3', fine:'\u20b910,000 + 5 yrs jail', states:['Bihar'],
+              summary:'Bihar is a total prohibition state. Transporting or consuming alcohol anywhere in Bihar — including in a vehicle — is a serious criminal offence.',
+              details:{'Alcohol ban':'Complete prohibition','Fine':'Min \u20b910,000','Imprisonment':'Up to 5 years','Vehicle':'Can be seized permanently'},
+              extra:'Even passengers found with sealed alcohol bottles in a private vehicle can be arrested. Foreign liquor found in vehicles at state borders triggers vehicle seizure and FIR.' },
+            { id:'sl_br_roads', title:'Bihar Night Driving & Road Safety', section:'Bihar Motor Vehicles Rules', category:'roads', icon:'\ud83c\udf19', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b91,000', states:['Bihar'],
+              summary:'Bihar enforces mandatory lights and reflectors on commercial vehicles; night driving without proper lights on highways attracts fines.',
+              details:{'Night lights':'Mandatory','Reflectors':'Required rear + sides','Bullock carts on NH':'Banned at night','Tractor speed':'Max 25 km/h on NH'},
+              extra:'NH-30 and NH-131A remain accident-prone. Bihar police runs seasonal campaigns during Chhath Puja and weddings when night vehicle movement peaks significantly.' },
+            // \u2500\u2500 CHHATTISGARH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_cg_mining', title:'Chhattisgarh Mining Vehicle Regulations', section:'CG Motor Vehicles Rules + Mines Act', category:'safety', icon:'\u26cf\ufe0f', iconBg:'#d1fae5', fine:'\u20b95,000\u2013\u20b920,000', states:['Chhattisgarh'],
+              summary:'Heavy mining trucks and tippers in Chhattisgarh must have valid fitness certificates and are subject to strict overloading checks on mining corridors.',
+              details:{'Mining trucks FC':'Mandatory biannual','Overloading fine':'\u20b920,000+','Night mining trucks':'Reflectors mandatory','Driver fitness':'Regular medical required'},
+              extra:'Roads in Korba, Raigarh, and Bilaspur districts see heavy truck traffic from coal mines. CG government uses weigh bridges at district boundaries to check overloading.' },
+            { id:'sl_cg_forest', title:'Chhattisgarh Forest Area Vehicle Rules', section:'Forest Conservation Act + CG Wildlife Rules', category:'roads', icon:'\ud83c\udf33', iconBg:'#fff7ed', fine:'\u20b92,000\u2013vehicle seizure', states:['Chhattisgarh'],
+              summary:'Vehicles passing through Bastar forest corridors and national parks require permits. Limits on speed and vehicle type in eco-sensitive areas.',
+              details:{'Bastar forest roads':'Permit required','Speed in forest corridors':'Max 30 km/h','Night movement':'Only emergency vehicles','LPG vehicles':'Check required'},
+              extra:'Bastar region roads passing through tiger and elephant corridors have complete night-time vehicle bans. Left Naxal-affected areas may have additional security checkpoints.' },
+            // \u2500\u2500 GOA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_ga_tourist', title:'Goa Tourist Vehicle Licensing', section:'Goa Motor Vehicles Act + Tourism Rules', category:'documents', icon:'\ud83d\uddb8', iconBg:'#ede9fe', fine:'\u20b95,000\u2013\u20b910,000', states:['Goa'],
+              summary:'Tourist taxis, motorcycles on hire, and cycle rickshaws need specific tourism permits in Goa. Karnataka and Maharashtra vehicles need cross-border permits.',
+              details:{'Tourist taxi permit':'Required','Bike rentals':'Registration check','Out-of-state taxis':'Contract carriage permit','e-Rickshaws':'Separate Goa TP permit'},
+              extra:'Goa is a popular destination for rented motorcycles. Riding without a valid DL or on an illegal rental (without proper registration) attracts strict enforcement during peak tourist season.' },
+            { id:'sl_ga_beach', title:'Goa Beach Zone Vehicle Restrictions', section:'Goa Coastal Zone Management Rules', category:'roads', icon:'\ud83c\udfd6\ufe0f', iconBg:'#fff7ed', fine:'\u20b92,000\u2013vehicle seizure', states:['Goa'],
+              summary:'Vehicles are banned from driving on beaches in Goa. Parking near coastal zones is regulated and fines apply for CRZ violations.',
+              details:{'Beach driving':'Completely banned','Parking near beach':'Designated spots only','Coastal 50m zone':'No motorized vehicles','Violation':'Vehicle seized + CRZ fine'},
+              extra:'Driving on beaches in Goa violates the Coastal Regulation Zone (CRZ) rules. Beach shacks are required to ensure no parking within 50m of the high tide line.' },
+            // \u2500\u2500 GUJARAT \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_gj_prohibition', title:'Gujarat Total Prohibition — Vehicle Rules', section:'Bombay Prohibition Act (GJ)', category:'alcohol', icon:'\ud83d\udeab', iconBg:'#fce7f3', fine:'\u20b910,000 + imprisonment', states:['Gujarat'],
+              summary:'Gujarat is a dry state. Possessing or transporting alcohol in a vehicle without a permit is a criminal offence carrying jail time.',
+              details:{'Alcohol possession':'Requires Liquor Permit','Permit for non-residents':'Available at airports/borders','Violation fine':'Min \u20b910,000','Imprisonment':'Up to 3 years'},
+              extra:'Non-resident Indians and foreign nationals may obtain a temporary liquor permit for personal consumption. Vehicles transporting undeclared liquor face immediate seizure.' },
+            { id:'sl_gj_expressway', title:'Gujarat Expressway Speed Enforcement', section:'GJ MVA + NHAIs Rules', category:'speed', icon:'\ud83d\ude97', iconBg:'#fee2e2', fine:'\u20b91,000\u2013\u20b95,000', states:['Gujarat'],
+              summary:'Ahmedabad-Vadodara and Ahmedabad-Rajkot expressways have ANPR cameras with e-challan enforcement. Speed limit varies by vehicle class.',
+              details:{'Max (cars)':'120 km/h','Max (2-wheelers)':'80 km/h','Heavy vehicles':'60 km/h','e-Challan':'Mandatory ANPR'},
+              extra:'Gujarat expressways are among the best maintained in India. GSRTC buses follow a strict 100 km/h limit. Stopped vehicles on expressway lanes attract hazard fines.' },
+            // \u2500\u2500 HARYANA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_hr_tractor', title:'Haryana Agricultural Vehicle Rules', section:'Haryana Motor Vehicles Rules', category:'documents', icon:'\ud83d\ude9c', iconBg:'#d1fae5', fine:'\u20b9500\u2013\u20b92,000', states:['Haryana'],
+              summary:'Tractors and farm equipment used on public roads in Haryana must have proper registration and reflectors. Night use on highways carries additional restrictions.',
+              details:{'Tractor registration':'Mandatory','Night restriction':'After 9 PM on NHs','Light/Reflector':'Mandatory','Overloading (crops)':'Monitored during harvest'},
+              extra:'Haryana sees heavy tractor movement during wheat and paddy harvest seasons (April\u2013June, Oct\u2013Nov). Police conduct special drives to check tractor fitness and DL of operators.' },
+            { id:'sl_hr_kundli', title:'Haryana Kundli-Manesar-Palwal KMP Rules', section:'NHAI + Haryana MV Amendment', category:'speed', icon:'\ud83d\udee3\ufe0f', iconBg:'#fee2e2', fine:'\u20b91,000\u2013\u20b93,000', states:['Haryana'],
+              summary:'The Kundli-Manesar-Palwal Expressway has dedicated lane rules, no parking zones, and speed limits specific to vehicle types.',
+              details:{'Max speed (cars)':'120 km/h','No parking':'Entire expressway','Toll evasion':'\u20b9500 penalty','Wrong entry':'Fine + forced exit'},
+              extra:'KMP is a restricted access expressway. Only specific categories of vehicles are allowed. Tractors, cycles, pedestrians, and slow-moving vehicles are strictly prohibited.' },
+            // \u2500\u2500 HIMACHAL PRADESH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_hp_mountain', title:'Himachal Pradesh Hill Road Regulations', section:'HP Motor Vehicles Rules + BRO Circulars', category:'roads', icon:'\u26f0\ufe0f', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b92,000', states:['Himachal Pradesh'],
+              summary:'Uphill vehicles have right of way on single-lane mountain roads. Overtaking on hairpin bends is prohibited.',
+              details:{'Uphill priority':'Always','Speed on bends':'Max 15 km/h','Overloading fine':'\u20b920,000','Night driving':'>3000m discouraged after 8 PM'},
+              extra:'HP has over 30 mountain passes above 3000m. Roads like Rohtang, Jalori, and Kunzum passes are regulated by BRO. Vehicles below BS4 emission standards are restricted from Rohtang from Apr 2023.' },
+            { id:'sl_hp_snowchain', title:'Himachal Snow Chain Requirements', section:'HP PWD + BRO Winter Rules', category:'safety', icon:'\u2744\ufe0f', iconBg:'#d1fae5', fine:'Entry denied / \u20b91,000', states:['Himachal Pradesh'],
+              summary:'Snow chains are mandatory for all vehicles crossing high-altitude passes during snowfall. Without chains, vehicles are turned back at checkpoints.',
+              details:{'Snow chain':'Mandatory Oct\u2013Apr','Applies to':'All 4-wheelers on passes','Checkpoint':'At pass entry points','Penalty':'Turn-back + \u20b91,000'},
+              extra:'Rohtang, Baralacha La, and Tanglang La require mandatory snow chains from October to May. BRO maintains checkpoints. 4WD alone is not sufficient — chains are independently required.' },
+            // \u2500\u2500 JHARKHAND \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_jh_coal', title:'Jharkhand Coal Transport Vehicle Rules', section:'JH Motor Vehicles Rules + CMPDI Guidelines', category:'safety', icon:'\u26cf\ufe0f', iconBg:'#d1fae5', fine:'\u20b920,000+', states:['Jharkhand'],
+              summary:'Coal trucks in Jharkhand must have covered loads (tarpaulin) and valid permits. Overloading on Dhanbad, Bokaro, and Ramgarh routes is strictly penalised.',
+              details:{'Tarpaulin cover':'Mandatory','Overloading check':'Weigh bridges on NH-32','Operator DL':'HMV/LMV-TR mandatory','Night movement':'Restricted in some zones'},
+              extra:'NTPC and BCCL coal mines generate hundreds of truck movements daily. Uncovered coal trucks cause road pollution and reduced visibility — Jharkhand Police enforces tarpaulin laws strictly.' },
+            // \u2500\u2500 KERALA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_kl_monsoon', title:'Kerala Monsoon Road Safety Rules', section:'Kerala Motor Vehicles Rules + KSRTC Policy', category:'roads', icon:'\ud83c\udf27\ufe0f', iconBg:'#fff7ed', fine:'\u20b9500\u2013vehicle stop', states:['Kerala'],
+              summary:'During heavy monsoon (June\u2013Sept), Kerala imposes landslide warnings and route restrictions on Wayanad, Idukki, and Munnar ghat roads.',
+              details:{'Ghat road limit':'Max 40 km/h','Heavy vehicles':'Banned on ghats after rains','Landslide alert app':'Kerala Disaster Management','Night ghats':'6 PM\u20136 AM restricted'},
+              extra:'Kerala has designated 61 ghat sections with seasonal restrictions. The Wayanad and Idukki districts see frequent landslides. Pre-registered emergency vehicles have priority access.' },
+            { id:'sl_kl_procession', title:'Kerala Snake Boat Race / Festival Restrictions', section:'Kerala Police Act + Event Permissions', category:'roads', icon:'\ud83d\udee5\ufe0f', iconBg:'#ecfdf5', fine:'Diversion mandatory', states:['Kerala'],
+              summary:'During Nehru Trophy Boat Race (Alappuzha) and major temple festivals, road diversions are imposed over large areas of Kerala.',
+              details:{'Boat race date':'Second Saturday of August','Restricted zone':'2 km radius Punnamada Lake','Festival diversions':'District Police','Vehicles':'Full ban within zone'},
+              extra:'During the Thrissur Pooram, vehicles are banned from the entire Thekkinkadu Maidan area. Violators face immediate diversion and their vehicles may be towed.' },
+            // \u2500\u2500 MADHYA PRADESH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_mp_tiger', title:'MP Tiger Reserve & Wildlife Corridor Rules', section:'MP Wildlife (Protection) Rules + Forest Act', category:'roads', icon:'\ud83d\udc2f', iconBg:'#fff7ed', fine:'\u20b92,000\u2013vehicle seizure', states:['Madhya Pradesh'],
+              summary:'Roads passing through Kanha, Bandhavgarh, Pench, and Satpura tiger reserves have strict speed limits and night movement bans.',
+              details:{'Buffer zone speed':'Max 20 km/h','Night movement':'Banned 6 PM\u20136 AM','Honking':'Strictly prohibited','Core zone roads':'Closed to all non-forest vehicles'},
+              extra:'MP has 6 tiger reserves. The Bandhavgarh\u2013Umaria highway (SH-10) passes through a wildlife corridor. Vehicles must switch off headlights to dims (parking lights only) near any wildlife crossings.' },
+            { id:'sl_mp_expressway', title:'MP Atal Progress Way Rules', section:'MP Roads + NHAI Guidelines', category:'speed', icon:'\ud83d\udee3\ufe0f', iconBg:'#fee2e2', fine:'\u20b91,500\u2013\u20b93,000', states:['Madhya Pradesh'],
+              summary:'The Atal Progress Way (Gwalior to Jabalpur) expressway has 6-lane rules, 120 km/h limits, and dedicated toll-exemption lanes for emergency vehicles.',
+              details:{'Max speed (car)':'120 km/h','Heavy vehicles':'80 km/h','No U-turn':'Marked exits only','Wrong direction':'Min \u20b93,000 fine'},
+              extra:'The 312 km expressway is the longest in MP. ANPR cameras enforce speeds at 5 km intervals. Vehicles below 60 km/h in fast lane may also be fined for impeding traffic.' },
+            // \u2500\u2500 MANIPUR \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_mn_permit', title:'Manipur Protected Area Permit for Vehicles', section:'Foreigners Act + Manipur PAP Rules', category:'documents', icon:'\ud83d\udccc', iconBg:'#ede9fe', fine:'Deportation / vehicle seizure', states:['Manipur'],
+              summary:'Foreign nationals need a Protected Area Permit to enter and drive in Manipur. Commercial vehicles from other states need cross-border permits.',
+              details:{'PAP required':'Yes for foreigners','Issue authority':'Home Ministry (online)','Duration':'Max 30 days','Border state trucks':'Inter-state permit required'},
+              extra:'Manipur shares a border with Myanmar. The Moreh border town has additional customs and police vehicle checks. NH-2 (Imphal\u2013Moreh) has multiple security checkpoints.' },
+            // \u2500\u2500 MEGHALAYA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_ml_hill', title:'Meghalaya Hill & Waterfall Zone Rules', section:'Meghalaya MV Rules', category:'roads', icon:'\u2601\ufe0f', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b92,000', states:['Meghalaya'],
+              summary:'Cherrapunji and Shillong area roads have speed limits near waterfalls and tourist zones. Monsoon flooding rules apply to certain roads near Mawsynram.',
+              details:{'Tourist zone speed':'Max 30 km/h','Mawsynram roads':'Closures during monsoon','Heavy rainfall days':'Ghat road ban','Shillong city':'One-way traffic zones'},
+              extra:'Shillong has complex one-way road systems that are strictly enforced. GPS-based navigation apps may not always reflect the latest one-way rules. Check with local police before entering the city.' },
+            // \u2500\u2500 MIZORAM \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_mz_oneway', title:'Mizoram Single-Lane Road Rules', section:'Mizoram PWD Road Code 2016', category:'roads', icon:'\ud83d\udd04', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b91,000', states:['Mizoram'],
+              summary:'Mizoram has many single-lane roads with regulated one-way movement timed by hour. Uphill/downhill alternation is enforced at entry points.',
+              details:{'Single-lane traffic':'Hourly alternating','Uphill priority':'Standard rule','Honking ban near towns':'Yes','Heavy vehicles':'>5 tonne restricted hours'},
+              extra:'Aizawl city has extremely narrow roads. Heavy vehicle movement inside Aizawl is restricted to nighttime (10 PM\u20136 AM) to ease daytime congestion.' },
+            // \u2500\u2500 NAGALAND \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_nl_permit', title:'Nagaland Restricted Area Entry Rules', section:'Nagaland Regulation of Visitors Act', category:'documents', icon:'\ud83d\udccc', iconBg:'#ede9fe', fine:'Vehicle turned back / seized', states:['Nagaland'],
+              summary:'Certain districts of Nagaland (Mon, Tuensang, Longleng) require special inner line permits for non-Nagaland vehicles.',
+              details:{'ILP required':'Yes (non-residents)','Districts affected':'Mon, Tuensang, Longleng','Duration':'Max 30 days','Issue':'DC office on arrival or online (limited)'},
+              extra:'Nagaland has unique customary laws. Village councils may impose local vehicle restrictions on festival days. The Hornbill Festival in Kisama requires pre-registered vehicle entry.' },
+            // \u2500\u2500 ODISHA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_od_cyclone', title:'Odisha Cyclone Season Road Restrictions', section:'Odisha Disaster Management Rules', category:'roads', icon:'\ud83c\udf00', iconBg:'#fff7ed', fine:'Route closure / diversion', states:['Odisha'],
+              summary:'During cyclone warnings (Oct\u2013Dec), NH-16 Bhubaneswar\u2013Visakhapatnam and coastal roads are closed. Vehicles must evacuate or shelter at designated safe zones.',
+              details:{'Cyclone warning':'Roads closed within 6 hours','Coastal NH-16':'Full closure during Cat 3+','Emergency vehicles':'Only allowed with passes','Shelter zones':'Govt-designated areas'},
+              extra:'Odisha is highly cyclone-prone. The state has excellent disaster preparedness — real-time road closure information is available on ODISHA DISASTER RAPID ACTION FORCE portals.' },
+            { id:'sl_od_puri', title:'Rath Yatra Vehicle Ban \u2014 Puri', section:'Odisha MV Act + SC Order', category:'roads', icon:'\ud83d\uded5', iconBg:'#fff7ed', fine:'Vehicle seized during ban period', states:['Odisha'],
+              summary:'During the Rath Yatra (July), all vehicle movement is banned within 5 km of the Puri Jagannath temple on the main procession route.',
+              details:{'Ban period':'7 days around Rath Yatra','Zone':'5 km radius from temple','Private vehicles':'Complete ban','Media vehicles':'Pass required from police HQ'},
+              extra:'The Rath Yatra procession covers Grand Road (Bada Danda) which is fully shut to vehicles. Over 1 million pilgrims attend. Park-and-walk arrangements are made 10 km from the town.' },
+            // \u2500\u2500 PUNJAB \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_pb_harvest', title:'Punjab Harvest Season Transport Rules', section:'Punjab Motor Vehicles Rules + Agriculture Dept', category:'roads', icon:'\ud83c\udf3e', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b920,000', states:['Punjab'],
+              summary:'During wheat (April\u2013May) and paddy (Oct\u2013Nov) harvest seasons, overloaded trolleys and tractors flood Punjab roads. Special enforcement is deployed.',
+              details:{'Tractor trolley':'Max 2 tonnes over axle','Night trolleys':'Lights mandatory','Chaff cutter trucks':'FC required','Overloading fine':'\u20b920,000+'},
+              extra:'Punjab\u2019s harvest seasons see the highest road accidents due to unlicensed tractor operators and overloaded trolleys. Punjab Police runs Operation Safe Harvest during these months.' },
+            { id:'sl_pb_borders', title:'Wagah / Attari Border Zone Vehicle Rules', section:'CRPF + Punjab Police Joint Rules', category:'documents', icon:'\ud83c\uddf5\ud83c\uddf0', iconBg:'#ede9fe', fine:'Vehicle detention / seizure', states:['Punjab'],
+              summary:'Vehicles within 15 km of the Wagah-Attari border require special clearance. Commercial vehicles crossing into Pakistan need extensive documentation.',
+              details:{'Border zone':'15 km restricted','Tourist vehicles':'Allowed with ID','Commercial crossing':'Full customs documentation','Night movement':'Subject to security briefing'},
+              extra:'The Integrated Check Post at Attari manages India-Pakistan trade. Civilian vehicles may attend the Wagah Border Ceremony but must park at designated lots and walk the last 1 km.' },
+            // \u2500\u2500 RAJASTHAN \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_rj_desert', title:'Rajasthan Desert Highway Rules', section:'RJ Motor Vehicles + NHAI', category:'roads', icon:'\ud83d\udc2a', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b91,000', states:['Rajasthan'],
+              summary:'Desert highways like NH-68 (Jaisalmer\u2013Barmer) and NH-125 have sanddrift warnings and low-visibility protocols during dust storms (aandhi).',
+              details:{'Sanddrift warning':'Seasonal May\u2013July','Speed in storm':'Max 30 km/h recommended','Dune patrol roads':'Restricted (military zones)','Camel crossing':'Marked zones after dark'},
+              extra:'Jaisalmer and Thar Desert routes near Pokhran are close to military restricted zones. Civilians must not leave NH onto unpaved roads without military clearance. Camel crossing signs are real hazards at night.' },
+            { id:'sl_rj_tourist', title:'Rajasthan Tourist Vehicle Permit Rules', section:'RJ Tourism + MV Rules', category:'documents', icon:'\ud83c\udfaf', iconBg:'#ede9fe', fine:'\u20b95,000\u2013\u20b910,000', states:['Rajasthan'],
+              summary:'Tourist vehicles operating in Rajasthan need Rajasthan Tourism permits for city tours. Interstate tourist taxis require temporary contract carriage permits.',
+              details:{'Tourist taxi permit':'Rajasthan Tourism Dept','Contract carriage':'Required for interstate','City-tour vehicles':'Yellow tourist board required','Off-road jeep safaris':'Permission from Collector'},
+              extra:'Jaipur, Udaipur, and Jodhpur are most affected. Unauthorised tourist vehicles are fined heavily. Electric tuk-tuks now have special operating zones in Jaipur Pink City Heritage area.' },
+            // \u2500\u2500 SIKKIM \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_sk_ecovehicle', title:'Sikkim Eco-Sensitive Vehicle Rules', section:'Sikkim Environment Protection Rules + Green Sikkim', category:'environment', icon:'\ud83c\udfd4\ufe0f', iconBg:'#ecfdf5', fine:'\u20b92,000\u2013vehicle ban', states:['Sikkim'],
+              summary:'Sikkim bans non-electric vehicles in certain eco-tourism zones and restricts single-use plastic near roads. Tourist vehicles need prior bookings for restricted zones.',
+              details:{'Eco zone':'>3000m altitude','Plastic ban':'Entire state','EV preference':'Government incentives','Old vehicles (pre-BS4)':'Restricted above 4000m'},
+              extra:'Sikkim was India\u2019s first organic state. It is moving toward EV-only tourism in zones above 3000m. Yumthang Valley road beyond Lachung has restricted vehicle entry with permits from Gangtok.' },
+            { id:'sl_sk_altitude', title:'Sikkim High Altitude Road Permits', section:'Sikkim Police + BRO Guidelines', category:'documents', icon:'\u2b06\ufe0f', iconBg:'#ede9fe', fine:'Entry denied + \u20b91,000', states:['Sikkim'],
+              summary:'Roads above 4000m in Sikkim (Nathula, Tsomgo, Zuluk) require advance permits. Vehicles are allowed only in convoys on certain days.',
+              details:{'Nathula permit':'Required (military border)','Tsomgo Lake':'Restricted vehicles per day','Altitude sickness warning':'Posted at 3500m+','Convoy system':'specific days only'},
+              extra:'Nathula Pass at 14,140 ft is open only to Indian nationals. Vehicles must have valid permits obtained from Gangtok Tourism Dept. Permits include vehicle registration number and are non-transferable.' },
+            // \u2500\u2500 TELANGANA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_ts_hyderabad', title:'Hyderabad Outer Ring Road Rules', section:'HMDA + Telangana MV Amendment', category:'speed', icon:'\ud83d\udcbb', iconBg:'#fee2e2', fine:'\u20b91,500\u2013\u20b94,000', states:['Telangana'],
+              summary:'Hyderabad ORR (158 km) has ANPR speed cameras, no-U-turn rules, and heavy vehicle lane restrictions. HMDA regulates access points.',
+              details:{'ORR max speed':'120 km/h (cars)','2-wheelers':'80 km/h on ORR','Heavy vehicles':'Left 2 lanes only','No stopping':'Entire ORR'},
+              extra:'HMDA has integrated ANPR with TS Police challan system. Real-time violation alerts are sent to vehicle owners via VAHAN-linked mobile numbers. Challans must be paid within 60 days.' },
+            // \u2500\u2500 TRIPURA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_tr_nh8', title:'Tripura NH-8 Safety Rules', section:'Tripura Motor Vehicles Rules', category:'roads', icon:'\ud83d\ude9b', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b92,000', states:['Tripura'],
+              summary:'NH-8 (Agartala to Sabroom) is the main lifeline highway. Overloaded trucks, particularly during monsoon, face strict checks at Udaipur and Sabroom.',
+              details:{'NH-8 speed':'Max 60 km/h (trucks)','Monsoon restrictions':'Weight limits reduced','Night trucks':'Mandatory reflectors','Border zone':'Bangladesh border checkpoints'},
+              extra:'Tripura is nearly surrounded by Bangladesh. NH-8 connects to Sabroom for the Feni Bridge to Bangladesh. Trucks crossing the border need bilateral trade vehicle permits.' },
+            // \u2500\u2500 UTTAR PRADESH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_up_expressway', title:'UP Expressway Speed Rules (Agra-Lucknow, YE)', section:'UPEIDA + UP MV Amendment', category:'speed', icon:'\ud83d\udee3\ufe0f', iconBg:'#fee2e2', fine:'\u20b92,000\u2013\u20b95,000', states:['Uttar Pradesh'],
+              summary:'UP operates 5 expressways including Yamuna Expressway, Agra-Lucknow, and Purvanchal. Each has specific speed limits, no animal-crossing zones, and e-challan cameras.',
+              details:{'Yamuna Exp max':'100 km/h (cars)','Agra-Lucknow Exp':'100 km/h (cars)','2-wheelers':'Banned on Yamuna Exp','Night animal crossing':'Yellow warning lights compulsory'},
+              extra:'UP expressways see frequent fog in December\u2013January. UPEIDA issues seasonal advisories reducing speed to 60 km/h during heavy fog. Wrong-way driving on UP expressways attracts \u20b95,000 and FIR.' },
+            { id:'sl_up_kumbh', title:'Prayagraj Kumbh Mela Vehicle Restrictions', section:'Prayagraj Police + NGT Orders', category:'roads', icon:'\ud83c\udf4a', iconBg:'#fff7ed', fine:'Diversion + \u20b92,000', states:['Uttar Pradesh'],
+              summary:'During Kumbh Mela, over 40 km radius around Prayagraj has restricted vehicle entry. Only authorised pilgrim transport and emergency vehicles are allowed near the Sangam.',
+              details:{'Restricted zone':'40 km during Maha Kumbh','Private cars':'Park at designated lots','Entry permit':'Required for essential services','Bathing days':'No vehicles within 10 km'},
+              extra:'Maha Kumbh 2025 saw over 600 million visitors. UP Government deploys 5,000 traffic personnel and a dedicated mobile app for vehicle routing. RFID-based entry passes are issued for essential services.' },
+            // \u2500\u2500 UTTARAKHAND \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_uk_chardham', title:'Char Dham Yatra Vehicle Rules', section:'Uttarakhand MV + NGT Order 2022', category:'documents', icon:'\u26f0\ufe0f', iconBg:'#ede9fe', fine:'\u20b92,000\u2013vehicle ban', states:['Uttarakhand'],
+              summary:'During Char Dham Yatra (May\u2013Nov), vehicles on routes to Kedarnath, Badrinath, Yamunotri, and Gangotri need registration at smart check-posts. Vehicle quotas apply per day.',
+              details:{'Registration':'Online Devasthanam board','Daily quota':'Limited per route','Heavy vehicles':'Banned on shrine roads','Green vehicles':'Priority access'},
+              extra:'The Supreme Court and NGT monitor Char Dham traffic. Overloaded or oversized vehicles (beyond route specification) are turned back at Rishikesh and Haridwar check-posts.' },
+            { id:'sl_uk_snowroad', title:'Uttarakhand Snow and Landslide Road Rules', section:'UK PWD + BRO Winter Policy', category:'roads', icon:'\u2744\ufe0f', iconBg:'#fff7ed', fine:'Route closure / \u20b91,000', states:['Uttarakhand'],
+              summary:'High-altitude roads like Badrinath, Kedarnath access, and Mussoorie\u2013Chamba undergo seasonal closures. Snow chains required Oct\u2013Apr.',
+              details:{'Snow chain':'Mandatory Oct\u2013Apr above 2500m','Landslide alert':'UK Disaster Mgmt app','Closed roads':'Badrinath Oct to Apr','Tourist vehicles':'Must register online'},
+              extra:'The Kedarnath trekking route has no motorized vehicles. Yamunotri is accessible only up to Janki Chatti by vehicle. Government mule and pony services operate beyond vehicle zones.' },
+            // \u2500\u2500 WEST BENGAL \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_wb_pujo', title:'Kolkata Durga Puja Vehicle Restrictions', section:'Kolkata Police Traffic Rules (Seasonal)', category:'roads', icon:'\ud83c\udfa8', iconBg:'#fff7ed', fine:'Diversion + fine up to \u20b92,000', states:['West Bengal'],
+              summary:'During Durga Puja (Oct), over 500 km of Kolkata roads are pedestrianised. Entry to major pandal zones requires police passes for private vehicles.',
+              details:{'Pandal zone ban':'5 days during Puja','Pass for vehicles':'Issued by local police','Metro preferred':'KMC promotes public transport','Night-time':'Especially restricted'},
+              extra:'Kolkata sees 4 million footfalls during Durga Puja. Major roads in South Kolkata, Park Street, and Ultadanga corridors are vehicle-free during puja week. Yellow/app taxis may enter with QR passes.' },
+            { id:'sl_wb_darjeeling', title:'Darjeeling Hill Road Rules', section:'WB PWD / DGHC Road Code', category:'roads', icon:'\u2615', iconBg:'#fff7ed', fine:'\u20b9500\u2013vehicle stop', states:['West Bengal'],
+              summary:'Darjeeling roads are extremely narrow and winding. Uphill vehicles have right of way. Honking at bends is obligatory for safety warning.',
+              details:{'Uphill priority':'Mandatory give-way','Speed':'\u226420 km/h on most Darjeeling roads','Honking at bends':'Required by road code','Heavy vehicles':'Banned in Darjeeling town after 8 AM'},
+              extra:'The Darjeeling Himalayan Railway (toy train) shares some road crossings. Vehicles must stop when the train crosses. Heritage train crossings are marked with barriers and bells.' },
+            // \u2500\u2500 ANDAMAN & NICOBAR ISLANDS \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_an_restricted', title:'Andaman Tribal Reserve Vehicle Restrictions', section:'Andaman & Nicobar Protection of Tribes Act', category:'documents', icon:'\ud83c\udfdd\ufe0f', iconBg:'#ede9fe', fine:'Criminal prosecution', states:['Andaman & Nicobar Islands'],
+              summary:'North Sentinel, Jarawa Reserve, and other tribal areas are completely off-limits to any motorized vehicle. Visiting the Jarawa Tribal Reserve highway requires special permits.',
+              details:{'Sentinel Island':'Complete ban on all vessels and vehicles','Jarawa highway':'Convoy system with strict timing','Photography':'Banned under ATR rules','Violation':'Up to 7 years jail'},
+              extra:'The Andaman Trunk Road passes through Jarawa tribal territory. All vehicles must travel in police-escorted convoys at designated times. Stopping, photography, or contact with tribals is illegal under the ATR rules.' },
+            // \u2500\u2500 CHANDIGARH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_ch_sectors', title:'Chandigarh Sector Road Rules', section:'Chandigarh UT Traffic Rules (Updated 2023)', category:'roads', icon:'\ud83c\udfdb\ufe0f', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b93,000', states:['Chandigarh'],
+              summary:'Chandigarh is one of India\'s most strictly enforced traffic cities. Camera-based enforcement covers all major sectors. No parking zones are absolute.',
+              details:{'Red light cameras':'200+ intersections','Wrong parking':'\u20b91,000 + towing \u20b9600','No tinted glass':'Strictly enforced','Footpath parking':'Instant towing'},
+              extra:'Chandigarh has a 0-tolerance policy on wrong parking. Towing charges are among the highest in India (\u20b9600\u2013\u20b91,200). Sector 17 and 22 are the most heavily monitored zones in the city.' },
+            // \u2500\u2500 DADRA & NAGAR HAVELI \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_dd_industrial', title:'Dadra & Nagar Haveli Industrial Vehicle Rules', section:'DNH UT Motor Vehicles Rules', category:'safety', icon:'\ud83c\udf3f', iconBg:'#d1fae5', fine:'\u20b95,000\u2013\u20b920,000', states:['Dadra & Nagar Haveli'],
+              summary:'DNH is a major industrial hub. Heavy industrial vehicles entering/exiting GIDC areas must have valid industrial permits and observe lane discipline on NH-848.',
+              details:{'Industrial vehicle permit':'Required for NH access','Overloading check':'Silvassa toll plaza','Heavy movement timings':'6 PM\u20136 AM preferred','Speed near factories':'Max 30 km/h'},
+              extra:'Silvassa is surrounded by manufacturing units. Trucks carrying chemicals or flammable goods need HAZCHEM placards and must follow ADR-equivalent road rules through the UT.' },
+            // \u2500\u2500 JAMMU & KASHMIR \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_jk_jammu_srinagar', title:'Jammu-Srinagar National Highway Rules', section:'J&K MV Act + BRO Circulars', category:'roads', icon:'\u2744\ufe0f', iconBg:'#fff7ed', fine:'Route denial + \u20b91,000', states:['Jammu & Kashmir'],
+              summary:'The Jammu-Srinagar NH-44 operates on a one-way alternate-day system during snow/repair. Only vehicles with LMV fitness can cross the Banihal/Banihal Tunnel on specific days.',
+              details:{'One-way system':'Daily alternating (Jammu side AM / Srinagar PM)','Vehicle clearance':'BRO weather-dependent','Banihal Tunnel':'4WD recommended in winter','Night crossing':'Regulated'},
+              extra:'The Banihal Qazigund Road Tunnel (BQRT) has transformed J&K connectivity but still has convoy rules during maintenance and bad weather. GREF/BRO daily status is published every morning at 6 AM.' },
+            { id:'sl_jk_security', title:'J&K Security Zone Vehicle Checks', section:'Jammu & Kashmir Public Safety Act + Army Rules', category:'documents', icon:'\ud83d\udee1\ufe0f', iconBg:'#ede9fe', fine:'Vehicle detention','states':['Jammu & Kashmir'],
+              summary:'All vehicles entering border districts (Kupwara, Poonch, Rajouri, Baramulla) pass through security checkpoints with ID verification and vehicle searches.',
+              details:{'Identity check':'Mandatory (Aadhaar/driving licence)','Outstation vehicles':'Registration + purpose required','Suspected goods vehicles':'Full inspection','Night movement':'>65% routes restricted'},
+              extra:'Residents of J&K should keep vehicle RC, insurance, and ID readily accessible. Security forces may impound vehicles with suspicious modifications or without proper documents in border districts.' },
+            // \u2500\u2500 LADAKH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_la_highaltitude', title:'Ladakh High-Altitude Road Permits', section:'Ladakh UT Administration + Indian Army Rules', category:'documents', icon:'\ud83c\udfd4\ufe0f', iconBg:'#ede9fe', fine:'Entry denied + vehicle turned back', states:['Ladakh'],
+              summary:'Roads to Pangong Tso, Nubra Valley, Khardung La, and Tso Moriri require Inner Line Permits (ILP) from Leh DC office. Indian nationals need ILP; foreigners need Protected Area Permits.',
+              details:{'ILP for Indians':'Required for protected areas','PAP for foreigners':'Required (groups of 4+ only)','Khardung La road':'Open mid-May to Oct','High altitude advisory':'Issued above 4500m'},
+              extra:'Khardung La at 17,582 ft is one of the world\'s highest motorable roads. BRO recommends only 4WD vehicles with low-range for passes above 5000m. Altitude sickness is a genuine risk. Insurance mandatory.' },
+            { id:'sl_la_evroute', title:'Ladakh Electric Vehicle Initiative', section:'Ladakh UT EV Policy 2023', category:'environment', icon:'\u26a1', iconBg:'#ecfdf5', fine:'N/A (incentive)', states:['Ladakh'],
+              summary:'Ladakh encourages EV adoption for local intra-city movement. Leh city aims to be petrol-vehicle-free for short commutes by 2030.',
+              details:{'EV registration':'Subsidised by UT Govt','Charging stations':'Leh, Kargil','Scope':'2-wheelers and light vehicles','Diesel generators':'Being replaced at charging points'},
+              extra:'Ladakh faces severe air quality challenges due to diesel use at altitude. The UT government has partnered with NTPC Renewable Energy to set up solar-powered EV charging at key touristic routes.' },
+            // \u2500\u2500 LAKSHADWEEP \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_ld_entry', title:'Lakshadweep Vehicle Entry & Permit Rules', section:'Lakshadweep Entry Rules', category:'documents', icon:'\ud83c\udf0a', iconBg:'#ede9fe', fine:'Deportation from island', states:['Lakshadweep'],
+              summary:'Only permanent residents of Lakshadweep may own motor vehicles on the islands. Visitors cannot bring private vehicles. All vehicle movement is by official island transport.',
+              details:{'Private vehicles':'Not allowed for visitors','Resident vehicles':'Registered locally only','Visitor transport':'Official boats and buggies','Speed limit':'Max 30 km/h island-wide'},
+              extra:'Lakshadweep islands have extremely limited road length. Kavaratti island has the most vehicles. Motorboat rules apply at inter-island channels. Coral reef protection bans vehicle washing near beaches.' },
+            // \u2500\u2500 PUDUCHERRY \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+            { id:'sl_py_heritage', title:'Puducherry Heritage Quarter — Vehicle Restrictions', section:'Puducherry UT Police + Town & Country Planning', category:'roads', icon:'\ud83c\uddeb\ud83c\uddf7', iconBg:'#fff7ed', fine:'\u20b9500\u2013\u20b92,000', states:['Puducherry'],
+              summary:'The French Quarter (Ville Blanche) of Puducherry has one-way streets and pedestrian-priority zones. Certain roads are banned to heavy vehicles at all times.',
+              details:{'French Quarter speed':'Max 20 km/h','Heavy vehicle ban':'All times in heritage zone','Promenade Beach road':'No motorized vehicles 6\u201310 AM','Parking':'Pay-and-park only'},
+              extra:'Puducherry town has a unique French colonial road network not designed for modern traffic. The beachfront Promenade is a popular car-free zone in the mornings. Many alleys are too narrow for 4-wheelers.' },
+        ];
+
+        /* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
+           SHARED STORAGE HELPERS
+        \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */
+
+        const LS_SAVES    = 'drlegal_saves';
+        const LS_ACTIVITY = 'drlegal_activity';
+        const LS_STATS    = 'drlegal_stats';
+
+        function getSaves()    { try { return JSON.parse(localStorage.getItem(LS_SAVES) || '[]'); } catch { return []; } }
+        function saveSaves(a)  { localStorage.setItem(LS_SAVES, JSON.stringify(a)); }
+        function getActivity() { try { return JSON.parse(localStorage.getItem(LS_ACTIVITY) || '[]'); } catch { return []; } }
+        function getStats()    { try { return JSON.parse(localStorage.getItem(LS_STATS) || '{}'); } catch { return {}; } }
+        function setStats(s)   { localStorage.setItem(LS_STATS, JSON.stringify(s)); }
+
+        function trackActivity(item) {
+            const activity = getActivity();
+            activity.unshift({ ...item, ts: Date.now() });
+            localStorage.setItem(LS_ACTIVITY, JSON.stringify(activity.slice(0, 50)));
+            // bump stat counters
+            const stats = getStats();
+            stats.pageViews = (stats.pageViews || 0) + 1;
+            setStats(stats);
+        }
+
+        function isSaved(id) { return getSaves().some(s => s.id === id); }
+
+        function toggleSave(item) {
+            const saves = getSaves();
+            const idx = saves.findIndex(s => s.id === item.id);
+            if (idx > -1) {
+                saves.splice(idx, 1);
+            } else {
+                saves.unshift({ ...item, savedAt: Date.now() });
+                const stats = getStats();
+                stats.totalSaves = (stats.totalSaves || 0) + 1;
+                setStats(stats);
+                trackActivity({ type: item.type, title: item.title, icon: item.icon || '\ud83d\udccc', iconBg: item.iconBg || '#eef2ff' });
+            }
+            saveSaves(saves);
+        }
+
+        function timeAgo(ts) {
+            const diff = Math.floor((Date.now() - ts) / 1000);
+            if (diff < 60)   return 'just now';
+            if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+            if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+            return Math.floor(diff/86400) + 'd ago';
+        }
+
+        /* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
+           VIOLATION DIRECTORY
+        \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */
+
+        const VD_CATS = ['all','documents','safety','speed','alcohol','misc'];
+        const VD_CAT_COLORS = {
+            documents:['#ede9fe','#6d28d9'], safety:['#d1fae5','#065f46'],
+            speed:['#fee2e2','#991b1b'],     alcohol:['#fce7f3','#9d174d'],
+            misc:['#fff7ed','#92400e'],      all:['#f3f4f6','#374151']
+        };
+        let vdActivecat = 'all';
+
+        function buildVDChips() {
+            const chips = document.getElementById('vdChips');
+            if (!chips) return;
+            chips.innerHTML = VD_CATS.map(c =>
+                `<button class="vd-chip${vdActivecat===c?' active':''}" onclick="vdSetCat('${c}')">${c==='all'?'All Categories':c.charAt(0).toUpperCase()+c.slice(1)}</button>`
+            ).join('');
+        }
+
+        function vdSetCat(cat) { vdActivecat = cat; buildVDChips(); renderViolDir(); }
+
+        function renderViolDir() {
+            buildVDChips();
+            const q = (document.getElementById('vdSearch')?.value || '').toLowerCase().trim();
+            const filtered = violations.filter(v =>
+                (vdActivecat === 'all' || v.category === vdActivecat) &&
+                (!q || v.name.toLowerCase().includes(q) || v.section.toLowerCase().includes(q) || (v.hindi||'').includes(q))
+            );
+            document.getElementById('vdCount').textContent = filtered.length + ' violation' + (filtered.length!==1?'s':'');
+            const tbody = document.getElementById('vdTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            filtered.forEach(v => {
+                const [bg, fg] = VD_CAT_COLORS[v.category] || VD_CAT_COLORS.misc;
+                const saved = isSaved('viol_' + v.id);
+                const tr = document.createElement('tr');
+                tr.id = 'vdrow_' + v.id;
+                tr.innerHTML = `
+                    <td><div style="font-weight:600">${v.name}</div><div style="font-size:11px;color:#92400e;margin-top:2px">${v.hindi||''}</div></td>
+                    <td><span class="vd-section">${v.section}</span></td>
+                    <td><span class="vd-cat-pill" style="background:${bg};color:${fg}">${v.category}</span></td>
+                    <td><span class="vd-fine">\u20b9${(v.fine1st||0).toLocaleString('en-IN')}</span></td>
+                    <td><span class="vd-fine" style="color:${v.canRepeat?'#dc2626':'var(--muted)'}">${v.canRepeat?'\u20b9'+((v.fineRepeat||0).toLocaleString('en-IN')):'Same'}</span></td>
+                    <td style="display:flex;gap:6px;align-items:center">
+                        <button class="save-btn${saved?' saved':''}" id="vdsave_${v.id}" onclick="vdToggleSave(event,'${v.id}')">${saved?'\u2665 Saved':'\u2661 Save'}</button>
+                        <button class="action-btn" onclick="vdToggleDetail(event,'${v.id}')">&#9660;</button>
+                    </td>`;
+                tbody.appendChild(tr);
+                // Detail expand row (hidden)
+                const dr = document.createElement('tr');
+                dr.className = 'vd-detail-row'; dr.id = 'vddetail_' + v.id; dr.style.display='none';
+                const repeatText = v.canRepeat ? `\u20b9${(v.fineRepeat||0).toLocaleString('en-IN')}` : 'Same as 1st offence';
+                dr.innerHTML = `<td colspan="6"><div class="vd-detail-box">
+                    <div class="vd-detail-item"><div class="vd-detail-label">Section</div><div class="vd-detail-val">${v.section}</div></div>
+                    <div class="vd-detail-item"><div class="vd-detail-label">1st Offence Fine</div><div class="vd-detail-val">\u20b9${(v.fine1st||0).toLocaleString('en-IN')}</div></div>
+                    <div class="vd-detail-item"><div class="vd-detail-label">Repeat Fine</div><div class="vd-detail-val">${repeatText}</div></div>
+                    <div class="vd-detail-item"><div class="vd-detail-label">Category</div><div class="vd-detail-val">${v.category}</div></div>
+                    <div class="vd-detail-item"><div class="vd-detail-label">Hindi Name</div><div class="vd-detail-val">${v.hindi||'—'}</div></div>
+                    <div class="vd-detail-item"><div class="vd-detail-label">2-Wheeler Only?</div><div class="vd-detail-val">${v.twoWheelerOnly?'Yes':'No'}</div></div>
+                </div>
+                <div class="vd-ask-btn"><button class="action-btn" onclick="vdAskAI('${v.name}','${v.section}')">&#129302; Ask AI about this</button></div>
+                </td>`;
+                tbody.appendChild(dr);
+            });
+            // Bump stat
+            const stats = getStats();
+            stats.totalViolLookups = (stats.totalViolLookups || 0) + 1;
+            setStats(stats);
+        }
+
+        function vdToggleDetail(e, id) {
+            e.stopPropagation();
+            const dr = document.getElementById('vddetail_' + id);
+            if (!dr) return;
+            dr.style.display = (dr.style.display === 'none' ? 'table-row' : 'none');
+        }
+
+        function vdToggleSave(e, id) {
+            e.stopPropagation();
+            const v = violations.find(x => x.id === id);
+            if (!v) return;
+            toggleSave({ id:'viol_'+id, type:'violation', title:v.name, subtitle:v.section, icon:'\ud83d\udea6', iconBg: VD_CAT_COLORS[v.category]?.[0]||'#fee2e2', meta: '\u20b9'+v.fine1st });
+            const btn = document.getElementById('vdsave_' + id);
+            if (btn) { btn.classList.toggle('saved'); btn.textContent = isSaved('viol_'+id) ? '\u2665 Saved' : '\u2661 Save'; }
+        }
+
+        function vdAskAI(name, section) {
+            showView('chat');
+            const input = document.getElementById('userInput');
+            input.value = `Explain the violation "${name}" (${section}) under the Motor Vehicles Act. What is the penalty, and how can I avoid this?`;
+            sendMessage();
+        }
+
+        /* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
+           MY DASHBOARD
+        \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */
+
+        function renderDashboard() {
+            const stats    = getStats();
+            const saves    = getSaves();
+            const activity = getActivity();
+
+            // Stat cards
+            const statCards = [
+                { label:'Total Saved', val: saves.length, sub:'laws & violations', accent: saves.length > 0 },
+                { label:'Chat Sessions', val: stats.chatSessions||0, sub:'AI conversations', accent: false },
+                { label:'Challans Calculated', val: stats.challansCalc||0, sub:'fine estimates', accent: false },
+                { label:'Pages Viewed', val: stats.pageViews||0, sub:'since first visit', accent: false },
+            ];
+            const dg = document.getElementById('dashStats');
+            if (dg) dg.innerHTML = statCards.map(s =>
+                `<div class="dash-stat${s.accent?' accent':''}">
+                    <div class="dash-stat-label">${s.label}</div>
+                    <div class="dash-stat-val">${s.val}</div>
+                    <div class="dash-stat-sub">${s.sub}</div>
+                </div>`
+            ).join('');
+
+            // Recent activity
+            const dr = document.getElementById('dashRecent');
+            if (!dr) return;
+            if (!activity.length) {
+                dr.innerHTML = `<div class="dash-empty">\ud83d\udcc2 No activity yet \u2014 start exploring!</div>`;
+                return;
+            }
+            dr.innerHTML = activity.slice(0, 12).map(a => `
+                <div class="dash-recent-item">
+                    <div class="dash-recent-icon" style="background:${a.iconBg||'#eef2ff'}">${a.icon||'\ud83d\udccc'}</div>
+                    <div class="dash-recent-title">${a.title}</div>
+                    <span class="dash-recent-type">${a.type}</span>
+                    <span class="dash-recent-time">${timeAgo(a.ts)}</span>
+                </div>`
+            ).join('');
+        }
+
+        /* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
+           OFFLINE SAVES
+        \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */
+
+        function renderSaves() {
+            const q      = (document.getElementById('savesSearch')?.value || '').toLowerCase().trim();
+            const filter = document.getElementById('savesFilter')?.value || 'all';
+            let saves    = getSaves();
+
+            if (filter !== 'all') saves = saves.filter(s => s.type === filter);
+            if (q) saves = saves.filter(s => s.title.toLowerCase().includes(q) || (s.subtitle||'').toLowerCase().includes(q));
+
+            const countEl = document.getElementById('savesCount');
+            if (countEl) countEl.textContent = saves.length + ' saved';
+
+            const grid = document.getElementById('savesGrid');
+            if (!grid) return;
+
+            if (!saves.length) {
+                grid.innerHTML = `<div class="saves-empty"><span>\ud83d\udd16</span>Nothing saved yet.<br>Use the "\u2661 Save" button on any law or violation to save it here.</div>`;
+                return;
+            }
+
+            grid.innerHTML = '';
+            saves.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'save-card';
+                card.innerHTML = `
+                    <div class="save-card-icon" style="background:${s.iconBg||'#eef2ff'}">${s.icon||'\ud83d\udccc'}</div>
+                    <div class="save-card-body">
+                        <div class="save-card-title">${s.title}</div>
+                        <div class="save-card-meta">
+                            <span class="save-type-pill">${s.type}</span>
+                            ${s.subtitle ? `<span>${s.subtitle}</span>` : ''}
+                            ${s.meta ? `<span>\ud83d\udcb0 ${s.meta}</span>` : ''}
+                            <span>Saved ${timeAgo(s.savedAt)}</span>
+                        </div>
+                        <div class="save-card-actions">
+                            <button class="action-btn" onclick="saveAskAI('${s.title.replace(/'/g,"\\'")}')">&#129302; Ask AI</button>
+                            <button class="save-rm-btn" onclick="removeSave('${s.id}')">&#128465; Remove</button>
+                        </div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function removeSave(id) {
+            const saves = getSaves().filter(s => s.id !== id);
+            saveSaves(saves);
+            renderSaves();
+        }
+
+        function clearAllSaves() {
+            if (!confirm('Remove all saved items?')) return;
+            saveSaves([]);
+            renderSaves();
+        }
+
+        function saveAskAI(title) {
+            showView('chat');
+            const input = document.getElementById('userInput');
+            input.value = `Explain "${title}" in simple terms — what are the key rules, penalties, and tips to stay compliant?`;
+            sendMessage();
+        }
+
+        /* \u2500\u2500 Save button helper used by State Laws \u2500\u2500 */
+        function saveLaw(law) {
+            toggleSave({ id:'law_'+law.id, type:'law', title:law.title, subtitle:law.section, icon:law.icon||'\ud83d\udcdc', iconBg:law.iconBg||'#eef2ff', meta:law.fine });
+        }
+
+        function buildStateGrid() {
+            const grid = document.getElementById('slStateGrid');
+            grid.innerHTML = '';
+            // "All States" button
+            const allBtn = document.createElement('button');
+            allBtn.className = 'sl-state-btn' + (slSelectedState === '' ? ' active' : '');
+            allBtn.id = 'slState_all';
+            allBtn.innerHTML = `<span class="sl-state-flag">🇮🇳</span><span>All States</span><span class="sl-state-sub">Central Act</span>`;
+            allBtn.onclick = () => { slSelectedState = ''; highlightStateBtn(); renderLaws(); };
+            grid.appendChild(allBtn);
+
+            statesMeta.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = 'sl-state-btn' + (slSelectedState === s.name ? ' active' : '');
+                btn.id = 'slState_' + s.abbr;
+                btn.innerHTML = `<span class="sl-state-flag">${s.flag}</span><span>${s.name}</span><span class="sl-state-sub">${s.abbr}</span>`;
+                btn.onclick = () => { slSelectedState = s.name; highlightStateBtn(); renderLaws(); };
+                grid.appendChild(btn);
+            });
+        }
+
+        function highlightStateBtn() {
+            document.querySelectorAll('.sl-state-btn').forEach(b => b.classList.remove('active'));
+            const id = slSelectedState ? 'slState_' + statesMeta.find(s => s.name === slSelectedState)?.abbr : 'slState_all';
+            const btn = document.getElementById(id);
+            if (btn) btn.classList.add('active');
+        }
+
+        function renderLaws() {
+            const q   = (document.getElementById('slSearch')?.value || '').toLowerCase().trim();
+            const cat = document.getElementById('slCatFilter')?.value || 'all';
+
+            const filtered = stateLaws.filter(law => {
+                // State filter
+                const stateMatch = slSelectedState === ''
+                    ? true
+                    : law.states === 'all' || law.states.includes(slSelectedState);
+                // Category filter
+                const catMatch = cat === 'all' || law.category === cat;
+                // Text search
+                const textMatch = !q ||
+                    law.title.toLowerCase().includes(q) ||
+                    law.section.toLowerCase().includes(q) ||
+                    law.summary.toLowerCase().includes(q) ||
+                    (law.extra || '').toLowerCase().includes(q);
+                return stateMatch && catMatch && textMatch;
+            });
+
+            document.getElementById('slCount').textContent = filtered.length + ' law' + (filtered.length !== 1 ? 's' : '') + ' found';
+
+            const container = document.getElementById('slCards');
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="sl-empty"><span>🔍</span>No laws found matching your filters.<br>Try a different state or keyword.</div>`;
+                return;
+            }
+
+            filtered.forEach(law => {
+                const card = document.createElement('div');
+                card.className = 'sl-card';
+                card.id = 'slcard_' + law.id;
+
+                // Determine state pill text
+                const statePill = law.states === 'all'
+                    ? '<span class="sl-pill sl-pill-state">All States</span>'
+                    : law.states.map(s => `<span class="sl-pill sl-pill-state">${s}</span>`).join(' ');
+
+                // Detail grid HTML
+                const detailRows = Object.entries(law.details).map(([k, v]) =>
+                    `<div class="sl-detail-item"><div class="sl-detail-label">${k}</div><div class="sl-detail-val">${v}</div></div>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div class="sl-card-head" onclick="toggleLawCard('${law.id}')">
+                        <div class="sl-card-icon" style="background:${law.iconBg}">${law.icon}</div>
+                        <div class="sl-card-main">
+                            <div class="sl-card-title">${law.title}</div>
+                            <div class="sl-card-meta">
+                                <span class="sl-pill sl-pill-section">${law.section}</span>
+                                <span class="sl-pill sl-pill-cat">${law.category}</span>
+                                ${statePill}
+                            </div>
+                        </div>
+                        <div class="sl-fine">${law.fine}</div>
+                        <span class="sl-chevron">▼</span>
+                    </div>
+                    <div class="sl-card-body">
+                        <p>${law.summary}</p>
+                        <div class="sl-detail-grid">${detailRows}</div>
+                        ${law.extra ? `<p style="color:var(--muted);font-size:12px;margin-top:10px;line-height:1.6;">💡 ${law.extra}</p>` : ''}
+                        <div class="sl-card-footer">
+                            <button class="action-btn" onclick="askAboutLaw('${law.title}', '${law.section}')">🤖 Ask AI about this</button>
+                            <button class="action-btn" onclick="navigator.clipboard.writeText('${law.title} | ${law.section} | Fine: ${law.fine}').then(()=>alert('Copied!'))">📋 Copy</button>
+                        </div>
+                    </div>`;
+
+                container.appendChild(card);
+            });
+        }
+
+        function toggleLawCard(id) {
+            const card = document.getElementById('slcard_' + id);
+            if (card) card.classList.toggle('open');
+        }
+
+        function askAboutLaw(title, section) {
+            showView('chat');
+            const input = document.getElementById('userInput');
+            const state = slSelectedState || '';
+            input.value = `Explain "${title}" (${section})${state ? ' in ' + state : ''} in simple terms. What are the penalties and how can I avoid this violation?`;
+            sendMessage();
+        }
+
+        /* ── CHALLAN DATA – MV Amendment Act 2019 ── */
+        // Load from external data/violations.js if provided, else use built-in fallback
+        let violations = window.DL_VIOLATIONS || [
+            // Documents & Licensing
+            { id: 'no_dl', name: 'Driving without licence', hindi: 'बिना लाइसेंस के गाड़ी चलाना', section: 'Sec 181', category: 'documents', fine1st: 5000, fineRepeat: 10000, canRepeat: true },
+            { id: 'dl_disqualified', name: 'Driving under disqualification', hindi: 'अयोग्यता में गाड़ी चलाना', section: 'Sec 182', category: 'documents', fine1st: 10000, fineRepeat: 10000, canRepeat: false },
+            { id: 'no_rc', name: 'Driving without registration certificate', hindi: 'RC के बिना वाहन चलाना', section: 'Sec 192', category: 'documents', fine1st: 2000, fineRepeat: 4000, canRepeat: true },
+            { id: 'no_permit', name: 'Driving without valid permit', hindi: 'परमिट के बिना वाहन चलाना', section: 'Sec 192A', category: 'documents', fine1st: 10000, fineRepeat: 10000, canRepeat: false },
+            { id: 'no_insurance', name: 'Driving without insurance', hindi: 'बीमा के बिना वाहन चलाना', section: 'Sec 196', category: 'documents', fine1st: 2000, fineRepeat: 4000, canRepeat: true },
+            { id: 'no_fc', name: 'Driving without fitness certificate', hindi: 'फिटनेस प्रमाणपत्र के बिना', section: 'Sec 192(1)', category: 'documents', fine1st: 2000, fineRepeat: 4000, canRepeat: true },
+            { id: 'overloading_pass', name: 'Overloading passengers (per excess passenger)', hindi: 'अतिरिक्त सवारी', section: 'Sec 194A', category: 'documents', fine1st: 1000, fineRepeat: 1000, canRepeat: false },
+            // Safety
+            { id: 'no_helmet', name: 'Not wearing helmet / No helmet', hindi: 'हेलमेट न पहनना', section: 'Sec 194D', category: 'safety', fine1st: 1000, fineRepeat: 2000, canRepeat: true, twoWheelerOnly: true },
+            { id: 'no_seatbelt', name: 'Not wearing seatbelt', hindi: 'सीटबेल्ट न पहनना', section: 'Sec 194B', category: 'safety', fine1st: 1000, fineRepeat: 1000, canRepeat: false },
+            { id: 'mobile_driving', name: 'Using mobile phone while driving', hindi: 'गाड़ी चलाते समय फोन', section: 'Sec 184', category: 'safety', fine1st: 1000, fineRepeat: 1000, canRepeat: false },
+            { id: 'minor_driving', name: 'Allowing minor to drive / minor driving', hindi: 'अवयस्क द्वारा गाड़ी चलाना', section: 'Sec 199A', category: 'safety', fine1st: 25000, fineRepeat: 25000, canRepeat: false },
+            { id: 'overloading_goods', name: 'Overloading goods vehicle', hindi: 'माल वाहन में ओवरलोडिंग', section: 'Sec 194', category: 'safety', fine1st: 20000, fineRepeat: 20000, canRepeat: false },
+            { id: 'no_child_seat', name: 'Child below 4 yrs without safety restraint', hindi: 'बच्चे के लिए सुरक्षा उपकरण नहीं', section: 'Sec 194B(3)', category: 'safety', fine1st: 1000, fineRepeat: 1000, canRepeat: false },
+            // Speed
+            { id: 'over_speed', name: 'Overspeeding (general)', hindi: 'तेज़ गति से गाड़ी चलाना', section: 'Sec 183', category: 'speed', fine1st: 1000, fineRepeat: 2000, canRepeat: true },
+            { id: 'over_speed_light', name: 'Overspeeding – Light vehicle', hindi: 'हल्के वाहन में तेज़ रफ्तार', section: 'Sec 183(1)', category: 'speed', fine1st: 1000, fineRepeat: 2000, canRepeat: true },
+            { id: 'over_speed_medium', name: 'Overspeeding – Medium vehicle', hindi: 'मध्यम वाहन में तेज़ रफ्तार', section: 'Sec 183(1)', category: 'speed', fine1st: 2000, fineRepeat: 4000, canRepeat: true },
+            { id: 'racing', name: 'Racing / Dangerous driving', hindi: 'रेसिंग / खतरनाक ड्राइविंग', section: 'Sec 189', category: 'speed', fine1st: 5000, fineRepeat: 10000, canRepeat: true },
+            // Alcohol
+            { id: 'drunk_driving', name: 'Drunk driving (1st offence)', hindi: 'शराब पीकर गाड़ी चलाना (पहला)', section: 'Sec 185', category: 'alcohol', fine1st: 10000, fineRepeat: 15000, canRepeat: true },
+            { id: 'drugs_driving', name: 'Driving under influence of drugs', hindi: 'नशे में गाड़ी चलाना', section: 'Sec 185', category: 'alcohol', fine1st: 10000, fineRepeat: 15000, canRepeat: true },
+            // Miscellaneous
+            { id: 'signal_jump', name: 'Jumping red light / Signal violation', hindi: 'लाल बत्ती पार करना', section: 'Sec 177', category: 'misc', fine1st: 500, fineRepeat: 1500, canRepeat: true },
+            { id: 'wrong_side', name: 'Driving on wrong side', hindi: 'गलत दिशा में गाड़ी', section: 'Sec 184', category: 'misc', fine1st: 1000, fineRepeat: 2000, canRepeat: true },
+            { id: 'wrong_lane', name: 'Wrong lane driving', hindi: 'गलत लेन में वाहन', section: 'Sec 184', category: 'misc', fine1st: 500, fineRepeat: 1500, canRepeat: true },
+            { id: 'horn_misuse', name: 'Misuse of horn / noise pollution', hindi: 'हॉर्न का दुरुपयोग', section: 'Sec 190(2)', category: 'misc', fine1st: 1000, fineRepeat: 2000, canRepeat: true },
+            { id: 'no_pollution', name: 'No valid PUC certificate', hindi: 'PUC सर्टिफिकेट नहीं', section: 'Sec 190(2)', category: 'misc', fine1st: 1000, fineRepeat: 2000, canRepeat: true },
+            { id: 'illegal_parking', name: 'Illegal parking', hindi: 'अवैध पार्किंग', section: 'Sec 177', category: 'misc', fine1st: 500, fineRepeat: 1500, canRepeat: true },
+            { id: 'tinted_glass', name: 'Tinted glass / VIP sirens misuse', hindi: 'काले शीशे / सायरन का दुरुपयोग', section: 'Sec 182B', category: 'misc', fine1st: 1000, fineRepeat: 2000, canRepeat: true },
+            { id: 'not_giving_way', name: 'Not giving way to emergency vehicles', hindi: 'एम्बुलेंस को रास्ता न देना', section: 'Sec 194E', category: 'misc', fine1st: 10000, fineRepeat: 10000, canRepeat: false },
+        ];
+
+        let selectedViolations = new Set();
+
+        function renderViolations(filteredList) {
+            const list = document.getElementById('violationList');
+            list.innerHTML = '';
+            filteredList.forEach(v => {
+                const item = document.createElement('label');
+                item.className = 'viol-item' + (selectedViolations.has(v.id) ? ' selected' : '');
+                item.setAttribute('for', 'viol_' + v.id);
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.id = 'viol_' + v.id;
+                cb.checked = selectedViolations.has(v.id);
+                cb.onchange = () => {
+                    if (cb.checked) selectedViolations.add(v.id);
+                    else selectedViolations.delete(v.id);
+                    item.classList.toggle('selected', cb.checked);
+                    updateSelectedCount();
+                };
+
+                const lbl = document.createElement('div');
+                lbl.className = 'viol-label';
+                lbl.innerHTML = `<div class="viol-name">${v.name}</div><div class="viol-section">${v.section} &nbsp;·&nbsp; <span style="color:#92400e;font-size:10px;">${v.hindi}</span></div>`;
+
+                const fine = document.createElement('div');
+                fine.className = 'viol-fine';
+                fine.textContent = '₹' + v.fine1st.toLocaleString('en-IN');
+
+                item.appendChild(cb);
+                item.appendChild(lbl);
+                item.appendChild(fine);
+                list.appendChild(item);
+            });
+        }
+
+        function filterViolations() {
+            const cat = document.getElementById('violCategoryFilter').value;
+            const q = document.getElementById('violSearch').value.toLowerCase().trim();
+            const filtered = violations.filter(v => {
+                const matchCat = cat === 'all' || v.category === cat;
+                const matchQ = !q || v.name.toLowerCase().includes(q) || v.hindi.includes(q) || v.section.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+            renderViolations(filtered);
+        }
+
+        function updateSelectedCount() {
+            document.getElementById('selectedCount').textContent = selectedViolations.size + ' selected';
+        }
+
+        function calculateChallan() {
+            if (selectedViolations.size === 0) {
+                alert('Please select at least one violation.');
+                return;
+            }
+            const isRepeat = document.getElementById('repeatOffender').checked;
+            const state = document.getElementById('challanState').value;
+
+            const resultBody = document.getElementById('resultBody');
+            resultBody.innerHTML = '';
+
+            let total = 0;
+            selectedViolations.forEach(id => {
+                const v = violations.find(x => x.id === id);
+                if (!v) return;
+                let amt = v.fine1st;
+                let isRep = false;
+                if (isRepeat && v.canRepeat) { amt = v.fineRepeat; isRep = true; }
+
+                total += amt;
+                const row = document.createElement('div');
+                row.className = 'result-row' + (isRep ? ' repeat' : '');
+                row.innerHTML = `
+                    <div class="viol-tag">
+                        <div style="font-weight:600;font-size:13px;">${v.name}</div>
+                        <div style="font-size:11px;color:var(--muted);">${v.section}${isRep ? ' &nbsp;🔁 Repeat' : ''}</div>
+                    </div>
+                    <div class="viol-amt">₹${amt.toLocaleString('en-IN')}</div>`;
+                resultBody.appendChild(row);
+            });
+
+            document.getElementById('totalAmt').textContent = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('resultStateBadge').textContent = state || 'Central Act';
+            document.getElementById('resultPanel').classList.add('visible');
+            document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearChallan() {
+            selectedViolations.clear();
+            updateSelectedCount();
+            filterViolations();
+            document.getElementById('resultPanel').classList.remove('visible');
+            document.getElementById('repeatOffender').checked = false;
+        }
+
+        function copyResult() {
+            const state = document.getElementById('challanState').value || 'Central Act';
+            const total = document.getElementById('totalAmt').textContent;
+            let lines = [`DriveLegal Challan Estimate – ${state}`, ''];
+            selectedViolations.forEach(id => {
+                const v = violations.find(x => x.id === id);
+                if (!v) return;
+                const isRepeat = document.getElementById('repeatOffender').checked && v.canRepeat;
+                const amt = isRepeat ? v.fineRepeat : v.fine1st;
+                lines.push(`• ${v.name} (${v.section}): ₹${amt.toLocaleString('en-IN')}`);
+            });
+            lines.push('', `Total: ${total}`, '', 'Note: Verify with local RTO. Based on MV Amendment Act 2019.');
+            navigator.clipboard.writeText(lines.join('\n'))
+                .then(() => alert('Summary copied to clipboard!'))
+                .catch(() => alert('Copy failed. Please copy manually.'));
+        }
+
+        // Initialise on load
+        document.addEventListener('DOMContentLoaded', () => {
+            filterViolations();
+            buildStateGrid();
+            renderLaws();
+            // Pre-fill challan state from top state selector
+            document.getElementById('topStateSelect').addEventListener('change', () => {
+                document.getElementById('challanState').value = document.getElementById('topStateSelect').value;
+            });
+        });
+
+        function setLang(l) {
+            lang = l;
+            document.getElementById('langEn').classList.toggle('active', l === 'en');
+            document.getElementById('langHi').classList.toggle('active', l === 'hi');
+            document.getElementById('langSelect').value = l === 'en' ? 'English' : 'Hindi';
+        }
+
+        function syncState() {
+            document.getElementById('stateSelect').value = document.getElementById('topStateSelect').value;
+        }
+        function syncStateFromContext() {
+            document.getElementById('topStateSelect').value = document.getElementById('stateSelect').value;
+        }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+        }
+
+        function handleKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+        }
+
+        function quickAsk(q) {
+            document.getElementById('userInput').value = q;
+            sendMessage();
+        }
+
+        function getState() {
+            return document.getElementById('stateSelect').value || '';
+        }
+
+        function getLang() {
+            return document.getElementById('langSelect').value || 'English';
+        }
+
+        function clearChat() {
+            messages = [];
+            document.getElementById('messages').innerHTML = '';
+            document.getElementById('messages').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'flex';
+        }
+
+        function showMessages() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('messages').style.display = 'flex';
+        }
+
+        function addUserMsg(text) {
+            const state = getState();
+            const container = document.getElementById('messages');
+            const row = document.createElement('div');
+            row.className = 'msg-row';
+            row.style.alignItems = 'flex-end';
+            const meta = document.createElement('div');
+            meta.className = 'msg-meta';
+            meta.style.justifyContent = 'flex-end';
+            const now = new Date();
+            const timeStr = now.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' }) + ' ' +
+                now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            meta.innerHTML = (state ? `<span class="state-tag">${state}</span>` : '') + `<span>${timeStr}</span>`;
+            const bubble = document.createElement('div');
+            bubble.className = 'user-bubble';
+            bubble.textContent = text;
+            row.appendChild(meta);
+            row.appendChild(bubble);
+            container.appendChild(row);
+            container.scrollTop = container.scrollHeight;
+            return row;
+        }
+
+        function addAiMsg(text, sections, langLabel) {
+            const container = document.getElementById('messages');
+            const row = document.createElement('div');
+            row.className = 'msg-row';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'ai-bubble';
+            bubble.innerHTML = text.replace(/\n/g, '<br>');
+
+            const tagsRow = document.createElement('div');
+            tagsRow.className = 'response-tags';
+            if (sections) {
+                const st = document.createElement('span');
+                st.className = 'section-tag';
+                st.textContent = sections;
+                tagsRow.appendChild(st);
+            }
+            const lt = document.createElement('span');
+            lt.className = 'lang-tag';
+            lt.textContent = langLabel || 'English';
+            tagsRow.appendChild(lt);
+
+            const actRow = document.createElement('div');
+            actRow.className = 'response-actions';
+            const saveOff = document.createElement('button');
+            saveOff.className = 'action-btn';
+            saveOff.innerHTML = '⬇ Save Offline';
+            saveOff.onclick = () => { saveOff.textContent = '✓ Saved'; saveOff.style.color = '#16a34a'; };
+            const saveDash = document.createElement('button');
+            saveDash.className = 'action-btn';
+            saveDash.innerHTML = '📌 Save to Dashboard';
+            saveDash.onclick = () => { saveDash.textContent = '✓ Pinned'; saveDash.style.color = '#2563eb'; };
+            actRow.appendChild(saveOff);
+            actRow.appendChild(saveDash);
+
+            row.appendChild(bubble);
+            row.appendChild(tagsRow);
+            row.appendChild(actRow);
+            container.appendChild(row);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const container = document.getElementById('messages');
+            const row = document.createElement('div');
+            row.className = 'msg-row';
+            row.id = 'typingRow';
+            const bubble = document.createElement('div');
+            bubble.className = 'ai-bubble loading';
+            bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+            row.appendChild(bubble);
+            container.appendChild(row);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const t = document.getElementById('typingRow');
+            if (t) t.remove();
+        }
+
+        async function sendMessage() {
+            if (isLoading) return;
+            const input = document.getElementById('userInput');
+            const query = input.value.trim();
+            if (!query) return;
+
+            input.value = '';
+            input.style.height = 'auto';
+            showMessages();
+            addUserMsg(query);
+
+            const state = getState();
+            const language = getLang();
+
+            isLoading = true;
+            document.getElementById('sendBtn').disabled = true;
+            addTypingIndicator();
+
+            // Build a compact system prompt to save tokens
+            const systemPrompt = `You are an expert on Indian traffic laws (Motor Vehicles Act 2019 + state amendments).
+Answer clearly. Always mention:
+1. Relevant MV Act section numbers
+2. State-specific rules if state is given
+3. Fine amounts
+Keep answer concise (under 120 words). End with "Section X" references.`;
+
+            // Compact user message
+            const userMsg = `Query: ${query}\nState: ${state || 'Not specified'}\nLanguage: ${language}\nBe concise.`;
+
+            try {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 300,
+                        system: systemPrompt,
+                        messages: [{ role: 'user', content: userMsg }]
+                    })
+                });
+
+                const data = await response.json();
+                removeTypingIndicator();
+
+                let answer = '';
+                if (data.content && data.content[0]) {
+                    answer = data.content[0].text || '';
+                } else if (data.error) {
+                    answer = `Error: ${data.error.message}`;
+                }
+
+                // Extract section refs from answer
+                const sectionMatches = answer.match(/Section\s+[\d,\s]+[A-Z]?/gi);
+                const sectionLabel = sectionMatches ? [...new Set(sectionMatches)].slice(0, 2).join(', ') : null;
+
+                addAiMsg(answer, sectionLabel, language);
+            } catch (err) {
+                removeTypingIndicator();
+                addAiMsg('Network error. Please check your connection and try again.', null, language);
+            }
+
+            isLoading = false;
+            document.getElementById('sendBtn').disabled = false;
+        }
+    </script>
+</body>
+
+</html>

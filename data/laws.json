@@ -1,0 +1,398 @@
+[
+  {
+    "id": "sl_speed_gen",
+    "title": "General Speed Limits",
+    "section": "Sec 183 MVA 2019",
+    "category": "speed",
+    "icon": "🚦",
+    "iconBg": "#fee2e2",
+    "fine": "₹1,000 – ₹2,000",
+    "states": "all",
+    "summary": "General speed limit rules under the Motor Vehicles Act 2019. Maximum speed varies by road type and vehicle class.",
+    "details": {
+      "Fine (1st offence)": "₹1,000",
+      "Fine (Repeat)": "₹2,000",
+      "Vehicle Classes": "All vehicles",
+      "Enacted": "Sept 2019"
+    },
+    "extra": "Urban roads: 50 km/h | State highways: 80 km/h | National highways: 100 km/h (cars), 80 km/h (heavy vehicles). Speed limits near schools & hospitals are typically 30 km/h."
+  },
+  {
+    "id": "sl_speed_dl",
+    "title": "Delhi Urban Speed Limits",
+    "section": "Delhi MVA Amendment",
+    "category": "speed",
+    "icon": "🏹",
+    "iconBg": "#fee2e2",
+    "fine": "₹2,000",
+    "states": ["Delhi"],
+    "summary": "Delhi enforces stricter speed limits in urban zones via AIS-140 speed surveillance cameras.",
+    "details": {
+      "Inner urban limit": "50 km/h",
+      "School zones": "30 km/h",
+      "Expressways": "100 km/h",
+      "E-challans": "Yes – camera enforced"
+    },
+    "extra": "The Delhi government deploys over 300 speed-detection cameras on major stretches. Violations are automatically chalaned to the vehicle owner via SMS."
+  },
+  {
+    "id": "sl_speed_mh",
+    "title": "Maharashtra Expressway Speed Rules",
+    "section": "MH Motor Vehicles Act",
+    "category": "speed",
+    "icon": "🛵",
+    "iconBg": "#fee2e2",
+    "fine": "₹1,000 – ₹5,000",
+    "states": ["Maharashtra"],
+    "summary": "Maharashtra enforces speed limits on Mumbai-Pune Expressway and other expressways with dedicated speed cameras.",
+    "details": {
+      "Expressway max": "120 km/h (cars)",
+      "2-Wheeler limit": "80 km/h",
+      "Heavy vehicles": "60 km/h",
+      "Cameras": "ANPR + Speed guns"
+    },
+    "extra": "Mumbai-Pune Expressway is one of the most surveilled roads. Night driving between 11 PM–5 AM at over 80 km/h may attract additional penalties."
+  },
+  {
+    "id": "sl_speed_tn",
+    "title": "Tamil Nadu Speed Limits",
+    "section": "TN MVA Amendment 2020",
+    "category": "speed",
+    "icon": "🚗",
+    "iconBg": "#fee2e2",
+    "fine": "₹800 – ₹1,500",
+    "states": ["Tamil Nadu"],
+    "summary": "Tamil Nadu has enforced specific limits for National Highways and State Highways within the state.",
+    "details": {
+      "NH max (car)": "100 km/h",
+      "SH max": "80 km/h",
+      "Urban zones": "50 km/h",
+      "Repeat fine": "₹1,500"
+    },
+    "extra": "TN has integrated speed monitoring on NH 44 and NH 48 with electronic challan systems managed by the Traffic Police."
+  },
+  {
+    "id": "sl_drunk_central",
+    "title": "Drunk Driving — Central Law",
+    "section": "Sec 185 MVA 2019",
+    "category": "alcohol",
+    "icon": "🍻",
+    "iconBg": "#fce7f3",
+    "fine": "₹10,000 (1st) / ₹15,000 (repeat)",
+    "states": "all",
+    "summary": "Driving with blood alcohol content above 30 mg per 100 ml is a punishable offence.",
+    "details": {
+      "BAC limit": "30 mg / 100 ml blood",
+      "1st offence": "₹10,000 or 6 months jail",
+      "Repeat (3 yrs)": "₹15,000 or 2 yrs jail",
+      "Test": "Breathalyser / blood test"
+    },
+    "extra": "Police can demand a breathalyser test at any time. Refusal to provide a sample is treated equivalent to a positive test result."
+  },
+  {
+    "id": "sl_drunk_dl",
+    "title": "Delhi Zero-Tolerance Drunk Driving",
+    "section": "Delhi Traffic Police Rules",
+    "category": "alcohol",
+    "icon": "❌",
+    "iconBg": "#fce7f3",
+    "fine": "₹10,000 + imprisonment",
+    "states": ["Delhi"],
+    "summary": "Delhi Police conducts nightly drunk driving checks especially on weekends and holidays.",
+    "details": {
+      "BAC limit": "30 mg/100 ml",
+      "Licence": "Suspended immediately",
+      "Repeat action": "FIR under IPC 304A",
+      "Naka checks": "Daily after 10 PM"
+    },
+    "extra": "Delhi sees the highest number of drunk-driving arrests in India. A conviction for causing death while drunk driving may lead to culpable homicide charges under IPC."
+  },
+  {
+    "id": "sl_drunk_ka",
+    "title": "Karnataka Drunk Driving Rules",
+    "section": "KA MVA + Excise Act",
+    "category": "alcohol",
+    "icon": "🛑",
+    "iconBg": "#fce7f3",
+    "fine": "₹10,000 + potential jail",
+    "states": ["Karnataka"],
+    "summary": "Karnataka runs Operation SAAKSHA — a dedicated anti-drunk-driving programme in Bengaluru.",
+    "details": {
+      "Fine": "₹10,000",
+      "Jail": "Up to 6 months",
+      "Licence": "Suspended 3 months",
+      "Night checks": "Weekends in Bengaluru"
+    },
+    "extra": "The Bengaluru City Traffic Police (BCTP) uses portable breathalysers and conducts over 10,000 drunk-driving tests monthly."
+  },
+  {
+    "id": "sl_helmet_central",
+    "title": "Helmet Rule — Central",
+    "section": "Sec 194D MVA 2019",
+    "category": "safety",
+    "icon": "🪖",
+    "iconBg": "#d1fae5",
+    "fine": "₹1,000 + DL suspend 3 months",
+    "states": "all",
+    "summary": "Every rider and pillion on a two-wheeler must wear an ISI-marked helmet. Children below 4 years are exempt.",
+    "details": {
+      "Fine": "₹1,000",
+      "DL Suspension": "3 months",
+      "Standard": "ISI-marked (BIS)",
+      "Pillion": "Also mandatory"
+    },
+    "extra": "Helmets must conform to IS:4151 specifications. Open-face helmets without a visor are not always accepted by traffic police. Fancy/non-ISI helmets attract the same fine."
+  },
+  {
+    "id": "sl_helmet_mh",
+    "title": "Maharashtra Helmet Law",
+    "section": "MH MVA Amendment",
+    "category": "safety",
+    "icon": "🛑",
+    "iconBg": "#d1fae5",
+    "fine": "₹500 urban / ₹1,000 highway",
+    "states": ["Maharashtra"],
+    "summary": "Maharashtra enforces ISI-marked helmet use strictly in Mumbai, Pune, and Nagpur. CCTV-based enforcement is active.",
+    "details": {
+      "Mumbai fine": "₹500",
+      "Highway fine": "₹1,000",
+      "CCTV enforcement": "Active in Mumbai",
+      "Children rule": "Below 4 yrs exempt"
+    },
+    "extra": "Maharashtra has also introduced rules requiring pillion passengers to wear helmets on expressways with fines starting at ₹500."
+  },
+  {
+    "id": "sl_seatbelt_central",
+    "title": "Seat Belt Law — Central",
+    "section": "Sec 194B MVA 2019",
+    "category": "safety",
+    "icon": "🔗",
+    "iconBg": "#d1fae5",
+    "fine": "₹1,000",
+    "states": "all",
+    "summary": "Driver and all passengers must wear seatbelts. Children below 14 must sit in the rear seat.",
+    "details": {
+      "Fine": "₹1,000",
+      "Applies to": "All occupants",
+      "Rear seat": "Mandatory since 2022",
+      "Child rule": "Below 14 yrs – rear seat"
+    },
+    "extra": "From January 2023, seatbelt reminders are mandatory for all new cars (Rule 138F). Airbags trigger faster when seatbelts are worn."
+  },
+  {
+    "id": "sl_sb_dl",
+    "title": "Delhi Rear Seatbelt Enforcement",
+    "section": "Delhi Traffic Police Circular 2022",
+    "category": "safety",
+    "icon": "🔐",
+    "iconBg": "#d1fae5",
+    "fine": "₹1,000 per occupant",
+    "states": ["Delhi"],
+    "summary": "Delhi made rear seatbelt enforcement a priority after October 2022 following a high-profile accident.",
+    "details": {
+      "Fine (driver)": "₹1,000",
+      "Fine (rear pax)": "₹1,000 (driver liable)",
+      "Checkpoints": "Regular surprise checks",
+      "Year effective": "2022"
+    },
+    "extra": "Delhi Police issued a special advisory making drivers responsible for ensuring all rear passengers wear seatbelts before the car moves."
+  },
+  {
+    "id": "sl_child_seat",
+    "title": "Child Safety Restraint Rule",
+    "section": "Sec 194B(3) MVA 2019",
+    "category": "safety",
+    "icon": "👶",
+    "iconBg": "#d1fae5",
+    "fine": "₹1,000 + DL suspended",
+    "states": "all",
+    "summary": "Children below 4 years must be secured in an age-appropriate child restraint system. Speed limit 40 km/h for vehicle with infants.",
+    "details": {
+      "Fine": "₹1,000",
+      "DL Suspension": "3 months",
+      "Child age": "Below 4 years",
+      "Speed when infant aboard": "Max 40 km/h"
+    },
+    "extra": "Based on MoRTH notification 2022, children in the age group 9 months–4 years should be secured in a dedicated car seat. Infants below 9 months must be held by an adult in the rear."
+  },
+  {
+    "id": "sl_dl_rule",
+    "title": "Driving Licence Requirements",
+    "section": "Sec 181 MVA 2019",
+    "category": "documents",
+    "icon": "📌",
+    "iconBg": "#ede9fe",
+    "fine": "₹5,000 (1st) / ₹10,000 (repeat)",
+    "states": "all",
+    "summary": "A valid driving licence is mandatory. LMV licence is required for cars; different categories for 2W, 3W, transport vehicles.",
+    "details": {
+      "1st fine": "₹5,000",
+      "Repeat fine": "₹10,000",
+      "Min age (2W/4W)": "18 years",
+      "Min age (commercial)": "20 years"
+    },
+    "extra": "Learner licence is valid for 6 months. You must carry original DL or a DigiLocker copy (accepted as per IT Act 2000). DigiLocker e-RC and e-DL are legally valid documents."
+  },
+  {
+    "id": "sl_insurance",
+    "title": "Third-Party Insurance Mandatory",
+    "section": "Sec 196 MVA 2019",
+    "category": "documents",
+    "icon": "🛡️",
+    "iconBg": "#ede9fe",
+    "fine": "₹2,000 (1st) / ₹4,000 (repeat)",
+    "states": "all",
+    "summary": "All motor vehicles must have at least third-party insurance. Driving without insurance is a criminal offence.",
+    "details": {
+      "1st fine": "₹2,000 or 3 months jail",
+      "Repeat fine": "₹4,000 or 3 months jail",
+      "Min cover": "Third-party liability",
+      "Validity": "Must be current"
+    },
+    "extra": "Third-party insurance is mandatory under the Motor Vehicles Act. e-Insurance documents from VAHAN/DigiLocker are accepted by police at checkpoints across India."
+  },
+  {
+    "id": "sl_puc",
+    "title": "Pollution Under Control (PUC) Certificate",
+    "section": "Sec 190(2) MVA 2019",
+    "category": "documents",
+    "icon": "🌿",
+    "iconBg": "#ede9fe",
+    "fine": "₹1,000 (1st) / ₹2,000 (repeat)",
+    "states": "all",
+    "summary": "A valid PUC certificate must be carried for all vehicles. Petrol vehicles must renew every 6 months, diesel every 3 months.",
+    "details": {
+      "1st fine": "₹1,000",
+      "Repeat fine": "₹2,000",
+      "Petrol validity": "6 months",
+      "Diesel validity": "3 months"
+    },
+    "extra": "Delhi and NCR enforce PUC checks strictly due to winter smog. Vehicles without PUC may be impounded in Delhi during severe pollution emergencies (AQI > 400)."
+  },
+  {
+    "id": "sl_puc_dl",
+    "title": "Delhi PUC Strict Enforcement",
+    "section": "Delhi Pollution Control Committee Rules",
+    "category": "documents",
+    "icon": "🌫️",
+    "iconBg": "#ede9fe",
+    "fine": "₹10,000 (court imposed)",
+    "states": ["Delhi"],
+    "summary": "Delhi courts and traffic police have imposed much higher fines during pollution emergencies.",
+    "details": {
+      "Standard fine": "₹1,000 – ₹2,000",
+      "Emergency fine": "Up to ₹10,000",
+      "GRAP active": "Vehicle can be seized",
+      "e-Challan": "Camera enforced"
+    },
+    "extra": "During GRAP Stage 3 and 4 (AQI > 350), BS3 petrol and BS4 diesel vehicles are banned from plying in Delhi NCR. Violation leads to vehicle seizure."
+  },
+  {
+    "id": "sl_redlight",
+    "title": "Red Light Jumping",
+    "section": "Sec 177 MVA 2019",
+    "category": "roads",
+    "icon": "🚦",
+    "iconBg": "#fff7ed",
+    "fine": "₹500 (1st) / ₹1,500 (repeat)",
+    "states": "all",
+    "summary": "Running a red traffic signal is punishable. Camera-based automatic challans issued in most metro cities.",
+    "details": {
+      "1st fine": "₹500",
+      "Repeat fine": "₹1,500",
+      "Camera cities": "Delhi, Mumbai, Bengaluru, Chennai, Hyderabad",
+      "Method": "ANPR / Red-light camera"
+    },
+    "extra": "Many cities use ANPR cameras that automatically photograph the vehicle and issue an e-challan. Challans can be paid online via Parivahan.gov.in."
+  },
+  {
+    "id": "sl_mobile",
+    "title": "Mobile Phone Use While Driving",
+    "section": "Sec 184 MVA 2019",
+    "category": "roads",
+    "icon": "📱",
+    "iconBg": "#fff7ed",
+    "fine": "₹1,000",
+    "states": "all",
+    "summary": "Using a handheld mobile phone while driving is banned. Hands-free devices are permitted.",
+    "details": {
+      "Fine": "₹1,000",
+      "Hands-free": "Permitted",
+      "Applies to": "All motor vehicle drivers",
+      "Repeat": "Same fine"
+    },
+    "extra": "Mounting a phone on dashboard for navigation is generally permissible, but holding it in hand while the vehicle is in motion is a violation even if using speakerphone."
+  },
+  {
+    "id": "sl_wrongside",
+    "title": "Wrong Side / Wrong Lane Driving",
+    "section": "Sec 184 MVA 2019",
+    "category": "roads",
+    "icon": "↩️",
+    "iconBg": "#fff7ed",
+    "fine": "₹1,000 – ₹5,000",
+    "states": "all",
+    "summary": "Driving against traffic flow or in designated contra-flow lanes is dangerous and heavily penalised.",
+    "details": {
+      "Wrong side fine": "₹1,000",
+      "Dangerous driving": "₹5,000",
+      "Camera proof": "Increasingly used",
+      "Repeat": "Criminal action possible"
+    },
+    "extra": "Wrong-side driving on undivided roads is penalised under Sec 184 (dangerous driving) which can attract up to ₹5,000 and even imprisonment for repeat offenders."
+  },
+  {
+    "id": "sl_emergency",
+    "title": "Obstructing Emergency Vehicles",
+    "section": "Sec 194E MVA 2019",
+    "category": "roads",
+    "icon": "🚑",
+    "iconBg": "#fff7ed",
+    "fine": "₹10,000",
+    "states": "all",
+    "summary": "Not giving way to ambulances, fire engines, or police vehicles is punishable with a steep fine.",
+    "details": {
+      "Fine": "₹10,000",
+      "Applies to": "Ambulance, Fire, Police",
+      "Method": "Move to left and stop",
+      "Enactment": "Sept 2019"
+    },
+    "extra": "India's Green Corridor concept requires all lanes to clear for organ-transport vehicles. Traffic police and highway patrol can immediately fine vehicles blocking emergency passage."
+  },
+  {
+    "id": "sl_horn",
+    "title": "Misuse of Horn / Noise Pollution",
+    "section": "Sec 190(2) MVA 2019",
+    "category": "environment",
+    "icon": "🔊",
+    "iconBg": "#ecfdf5",
+    "fine": "₹1,000 – ₹2,000",
+    "states": "all",
+    "summary": "Unnecessary horn use in silent zones (near hospitals, schools) is an offence. Modified/pressure horns are banned.",
+    "details": {
+      "1st fine": "₹1,000",
+      "Repeat fine": "₹2,000",
+      "Silent zones": "100 m from hospitals/schools",
+      "Modified horns": "Banned under Rule 119"
+    },
+    "extra": "Air horn (pressure horn) usage is banned under Central Motor Vehicles Rules 1989, Rule 119. Use of multi-tone horns is also prohibited."
+  },
+  {
+    "id": "sl_evpolicy_dl",
+    "title": "EV Incentive Policy — Delhi",
+    "section": "Delhi EV Policy 2020",
+    "category": "environment",
+    "icon": "⚡",
+    "iconBg": "#ecfdf5",
+    "fine": "N/A (incentive policy)",
+    "states": ["Delhi"],
+    "summary": "Delhi offers purchase incentives for EV buyers and has announced phase-out of older petrol/diesel vehicles.",
+    "details": {
+      "2W EV subsidy": "₹5,000/kWh (max ₹30,000)",
+      "4W EV subsidy": "₹10,000/kWh (max ₹1.5L)",
+      "BS3 petrol ban": "Planned from 2027",
+      "Road tax": "Waived for EVs"
+    },
+    "extra": "Delhi plans to be India's first state to have 25% of all new vehicle registrations as EVs by 2024 under the Switch Delhi campaign."
+  }
+]
